@@ -1,0 +1,17 @@
+package com.ecommerce.backend.cart;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+
+    List<CartItem> findByUserIdOrderByUpdatedAtDesc(Long userId);
+
+    Optional<CartItem> findByUserIdAndCartKey(Long userId, String cartKey);
+
+    void deleteByUserIdAndCartKey(Long userId, String cartKey);
+
+    void deleteByUserId(Long userId);
+}
