@@ -3,6 +3,7 @@ package com.ecommerce.backend.admin;
 
 import java.time.OffsetDateTime;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import com.ecommerce.backend.order.OrderRepository;
 import com.ecommerce.backend.order.OrderStatus;
 import com.ecommerce.backend.order.dto.OrderResponse;
 import com.ecommerce.backend.product.ProductRepository;
+import com.ecommerce.backend.auth.reset.BrevoEmailService;
 import com.ecommerce.backend.integration.MakeOrderStatusWebhookService;
 
 @Service
@@ -23,6 +25,12 @@ public class AdminOrderService {
         private final OrderRepository orderRepository;
         private final ProductRepository productRepository;
         private final MakeOrderStatusWebhookService makeOrderStatusWebhookService;
+        private BrevoEmailService brevoEmailService;
+
+        @Autowired(required = false)
+        public void setBrevoEmailService(BrevoEmailService brevoEmailService) {
+                this.brevoEmailService = brevoEmailService;
+        }
 
         public AdminOrderService(
                         OrderRepository orderRepository,
@@ -104,6 +112,10 @@ public class AdminOrderService {
 
                 // Notify Make only after the database transaction commits.
                 makeOrderStatusWebhookService.sendStatusUpdateAfterCommit(savedOrder);
+
+                if (brevoEmailService != null) {
+                        brevoEmailService.sendOrderStatusEmail(savedOrder);
+                }
 
                 return toOrderResponse(savedOrder);
         }

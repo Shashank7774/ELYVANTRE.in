@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import {
+  BellRing,
   Download,
   Inbox,
   Loader2,
   Mail,
+  Send,
   Trash2,
 } from "lucide-react";
 
@@ -32,6 +34,18 @@ type Subscriber = {
   subscribedAt: string;
 };
 
+type StockAlert = {
+  id: number;
+  productId: number;
+  productName: string;
+  variantId?: number | null;
+  size?: string | null;
+  color?: string | null;
+  email: string;
+  notified: boolean;
+  createdAt: string;
+};
+
 async function getCsrfHeaders(): Promise<Record<string, string>> {
   const res = await fetch(`${API_BASE_URL}/auth/csrf`, {
     method: "GET",
@@ -52,18 +66,20 @@ async function getCsrfHeaders(): Promise<Record<string, string>> {
 }
 
 export default function AdminInboxPage() {
-  const [tab, setTab] = useState<"messages" | "subscribers">("messages");
+  const [tab, setTab] = useState<"messages" | "subscribers" | "alerts">("messages");
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
+  const [alerts, setAlerts] = useState<StockAlert[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [busyId, setBusyId] = useState<number | null>(null);
 
   const loadAll = async () => {
     try {
       setLoading(true);
       setError("");
-      const [msgRes, subRes] = await Promise.all([
+      const [msgRes, subRes, alertRes] = await Promise.all([
         fetch(`${API_BASE_URL}/admin/contact-messages`, {
           credentials: "include",
           cache: "no-store",
@@ -72,12 +88,17 @@ export default function AdminInboxPage() {
           credentials: "include",
           cache: "no-store",
         }),
+        fetch(`${API_BASE_URL}/admin/stock-alerts`, {
+          credentials: "include",
+          cache: "no-store",
+        }),
       ]);
-      if (!msgRes.ok || !subRes.ok) {
+      if (!msgRes.ok || !subRes.ok || !alertRes.ok) {
         throw new Error("Unable to load inbox data.");
       }
       setMessages(await msgRes.json());
       setSubscribers(await subRes.json());
+      setAlerts(await alertRes.json());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load inbox.");
     } finally {
@@ -150,6 +171,30 @@ export default function AdminInboxPage() {
     }
   };
 
+  const notifyAlert = async (id: number) => {
+    try {
+      setBusyId(id);
+      setError("");
+      setNotice("");
+      const csrf = await getCsrfHeaders();
+      const res = await fetch(`${API_BASE_URL}/admin/stock-alerts/${id}/notify`, {
+        method: "POST",
+        credentials: "include",
+        headers: csrf,
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(data?.message || "Unable to send back-in-stock email.");
+      }
+      setAlerts((prev) => prev.filter((a) => a.id !== id));
+      setNotice(data?.message || "Back-in-stock email sent.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Notification failed.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const exportSubscribers = async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/admin/newsletter/export-csv`, {
@@ -206,12 +251,30 @@ export default function AdminInboxPage() {
               <Mail size={14} />
               Newsletter ({subscribers.length})
             </button>
+            <button
+              type="button"
+              onClick={() => setTab("alerts")}
+              className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold transition ${
+                tab === "alerts"
+                  ? "bg-[#171717] text-white"
+                  : "border border-border bg-white text-neutral-700"
+              }`}
+            >
+              <BellRing size={14} />
+              Stock Alerts ({alerts.length})
+            </button>
           </div>
         </section>
 
         {error && (
           <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
             {error}
+          </p>
+        )}
+
+        {notice && (
+          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800">
+            {notice}
           </p>
         )}
 
@@ -296,6 +359,76 @@ export default function AdminInboxPage() {
               ))}
             </div>
           )
+        ) : tab === "alerts" ? (
+          <div className="rounded-2xl border border-[#e7e1d7] bg-white p-6 shadow-sm">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-[#171717]">
+                  Pending Stock Alerts
+                </h2>
+                <p className="text-xs text-muted">
+                  Send a 1-click back-in-stock email via Brevo when inventory is restocked.
+                </p>
+              </div>
+            </div>
+
+            {alerts.length === 0 ? (
+              <p className="py-10 text-center text-sm text-muted">
+                No pending stock alert requests right now.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="border-b border-border text-xs uppercase text-muted">
+                    <tr>
+                      <th className="py-3 pr-4">Product</th>
+                      <th className="py-3 pr-4">Variant</th>
+                      <th className="py-3 pr-4">Customer Email</th>
+                      <th className="py-3 pr-4">Requested</th>
+                      <th className="py-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/70">
+                    {alerts.map((alert) => (
+                      <tr key={alert.id}>
+                        <td className="py-3 pr-4 font-semibold text-[#171717]">
+                          {alert.productName}
+                        </td>
+                        <td className="py-3 pr-4 text-xs text-neutral-700">
+                          {[alert.size, alert.color].filter(Boolean).join(" • ") || "Any"}
+                        </td>
+                        <td className="py-3 pr-4 text-xs text-neutral-700">
+                          {alert.email}
+                        </td>
+                        <td className="py-3 pr-4 text-xs text-muted">
+                          {new Date(alert.createdAt).toLocaleDateString("en-IN", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          })}
+                        </td>
+                        <td className="py-3 text-right">
+                          <button
+                            type="button"
+                            disabled={busyId === alert.id}
+                            onClick={() => void notifyAlert(alert.id)}
+                            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#171717] px-4 text-xs font-semibold text-white transition hover:bg-[#2c2a27] disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {busyId === alert.id ? (
+                              <Loader2 size={13} className="animate-spin" />
+                            ) : (
+                              <Send size={13} />
+                            )}
+                            Notify Customer
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         ) : (
           <div className="rounded-2xl border border-[#e7e1d7] bg-white p-6 shadow-sm">
             <div className="mb-4 flex items-center justify-between gap-3">

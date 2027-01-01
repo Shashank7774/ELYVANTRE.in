@@ -26,6 +26,7 @@ import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
 import { getMyOrders } from "@/services/orderService";
 import SavedAddressesSection from "@/components/account/SavedAddressesSection";
+import ProfileSecuritySection from "@/components/account/ProfileSecuritySection";
 
 function formatPhone(phone?: string | null): string {
   if (!phone) return "Not added";
@@ -363,6 +364,9 @@ function AccountContent() {
             </div>
           </section>
         </div>
+
+        {/* Edit Profile & Change Password */}
+        <ProfileSecuritySection />
 
         {/* Saved Address Book */}
         <SavedAddressesSection />

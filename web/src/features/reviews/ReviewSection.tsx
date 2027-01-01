@@ -9,6 +9,7 @@ import {
   MessageSquare,
   ShieldCheck,
   Camera,
+  Upload,
   X,
 } from "lucide-react";
 
@@ -48,6 +49,7 @@ export default function ReviewSection({ productId }: Props) {
   const [title, setTitle] = useState("");
   const [comment, setComment] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(true);
@@ -113,6 +115,70 @@ export default function ReviewSection({ productId }: Props) {
     return decodeURIComponent(
       cookie.trim().substring("XSRF-TOKEN=".length)
     );
+  }
+
+  async function handlePhotoUpload(
+    event: React.ChangeEvent<HTMLInputElement>
+  ) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    setError("");
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      setError("Please upload a JPG, PNG, or WebP image.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Photo must be 5 MB or smaller.");
+      return;
+    }
+
+    try {
+      setUploadingPhoto(true);
+      const csrfResponse = await fetch(`${API_BASE_URL}/auth/csrf`, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      });
+      if (!csrfResponse.ok) {
+        throw new Error("Unable to initialize security.");
+      }
+
+      const csrfToken = getXsrfToken();
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch(`${API_BASE_URL}/reviews/upload-photo`, {
+        method: "POST",
+        headers: {
+          "X-XSRF-TOKEN": csrfToken,
+        },
+        credentials: "include",
+        body: formData,
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.imageUrl) {
+        throw new Error(
+          data?.message ||
+            (response.status === 401
+              ? "Please login to upload a review photo."
+              : "Unable to upload photo right now.")
+        );
+      }
+
+      setImageUrl(data.imageUrl);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Photo upload failed. Please try again."
+      );
+    } finally {
+      setUploadingPhoto(false);
+    }
   }
 
   async function handleSubmit(
@@ -407,17 +473,68 @@ export default function ReviewSection({ productId }: Props) {
             </div>
           )}
 
-          {/* Optional Photo URL */}
-          <div>
-            <label className="mb-2 flex items-center gap-1.5 text-sm font-medium">
+          {/* Optional Photo Upload or URL */}
+          <div className="space-y-3">
+            <label className="flex items-center gap-1.5 text-sm font-medium">
               <Camera size={15} className="text-[#9a8060]" />
-              Add a photo link <span className="font-normal text-muted">(optional)</span>
+              Add a photo <span className="font-normal text-muted">(optional)</span>
             </label>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#dfd8cc] bg-[#faf8f4] px-5 text-xs font-semibold text-[#171717] transition hover:border-[#9a8060] hover:bg-[#f4efe7]">
+                {uploadingPhoto ? (
+                  <>
+                    <LoaderCircle size={15} className="animate-spin text-[#9a8060]" />
+                    Uploading...
+                  </>
+                ) : (
+                  <>
+                    <Upload size={15} className="text-[#9a8060]" />
+                    Upload Photo
+                  </>
+                )}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handlePhotoUpload}
+                  disabled={uploadingPhoto || submitting}
+                  className="hidden"
+                />
+              </label>
+
+              <span className="text-xs text-muted">
+                JPG, PNG or WebP (max 5 MB)
+              </span>
+            </div>
+
+            {imageUrl && (
+              <div className="relative inline-block">
+                <img
+                  src={
+                    imageUrl.startsWith("/") && process.env.NEXT_PUBLIC_API_URL
+                      ? `${process.env.NEXT_PUBLIC_API_URL}${imageUrl}`
+                      : imageUrl
+                  }
+                  alt="Review preview"
+                  className="h-24 w-24 rounded-2xl border border-[#e7e1d7] object-cover shadow-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setImageUrl("")}
+                  aria-label="Remove uploaded photo"
+                  className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#171717] text-white shadow transition hover:bg-red-600"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+            )}
+
             <input
-              type="url"
+              type="text"
+              inputMode="url"
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="https://... (share how you styled it)"
+              placeholder="Or paste an image link (https://...)"
               className="h-12 w-full rounded-xl border border-border bg-white px-4 text-sm outline-none transition focus:border-black"
             />
           </div>

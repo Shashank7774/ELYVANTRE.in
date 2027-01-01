@@ -426,3 +426,70 @@ export async function resetPasswordWithToken(
 
   return response.json();
 }
+
+// ==========================================
+// Account Profile & Password Update
+// ==========================================
+
+export type UpdateProfileRequest = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+};
+
+export type ChangePasswordRequest = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+export async function updateProfile(
+  request: UpdateProfileRequest
+): Promise<AuthUser> {
+  await getCsrfToken();
+  const csrfToken = getXsrfToken();
+
+  const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "X-XSRF-TOKEN": csrfToken,
+    },
+    credentials: "include",
+    cache: "no-store",
+    body: JSON.stringify(request),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      await getErrorMessage(response, "Unable to update your profile.")
+    );
+  }
+
+  return response.json();
+}
+
+export async function changePassword(
+  request: ChangePasswordRequest
+): Promise<{ message: string }> {
+  await getCsrfToken();
+  const csrfToken = getXsrfToken();
+
+  const response = await fetch(`${API_BASE_URL}/auth/change-password`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-XSRF-TOKEN": csrfToken,
+    },
+    credentials: "include",
+    cache: "no-store",
+    body: JSON.stringify(request),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      await getErrorMessage(response, "Unable to update your password.")
+    );
+  }
+
+  return response.json();
+}

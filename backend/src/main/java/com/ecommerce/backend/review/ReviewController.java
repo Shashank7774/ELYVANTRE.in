@@ -13,15 +13,32 @@ import com.ecommerce.backend.review.dto.CreateReviewRequest;
 import com.ecommerce.backend.review.dto.ReviewResponse;
 import com.ecommerce.backend.review.dto.ReviewSummaryResponse;
 import com.ecommerce.backend.review.dto.UpdateReviewRequest;
+import com.ecommerce.backend.upload.ProductImageStorageService;
+import com.ecommerce.backend.upload.ProductImageUploadResponse;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/reviews")
 public class ReviewController {
 
     private final ReviewService reviewService;
+    private final ProductImageStorageService storageService;
 
-    public ReviewController(ReviewService reviewService) {
+    public ReviewController(
+            ReviewService reviewService,
+            ProductImageStorageService storageService
+    ) {
         this.reviewService = reviewService;
+        this.storageService = storageService;
+    }
+
+    // CUSTOMER: UPLOAD REVIEW PHOTO
+    @PostMapping(value = "/upload-photo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ProductImageUploadResponse uploadReviewPhoto(
+            @RequestParam("file") MultipartFile file
+    ) {
+        return storageService.store(file, "elyvantre/reviews");
     }
 
     // PUBLIC: GET PRODUCT REVIEWS

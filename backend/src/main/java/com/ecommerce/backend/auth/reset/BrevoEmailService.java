@@ -30,12 +30,14 @@ public class BrevoEmailService {
     private final String senderEmail;
     private final String senderName;
     private final boolean devLogOtp;
+    private final String siteUrl;
 
     public BrevoEmailService(
             @Value("${app.brevo.api-key:}") String apiKey,
             @Value("${app.brevo.sender-email:}") String senderEmail,
             @Value("${app.brevo.sender-name:ELYVANTRE}") String senderName,
-            @Value("${app.mail.dev-log-otp:false}") boolean devLogOtp
+            @Value("${app.mail.dev-log-otp:false}") boolean devLogOtp,
+            @Value("${app.site.url:https://elyvantre-in.vercel.app}") String siteUrl
     ) {
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(10))
@@ -44,6 +46,8 @@ public class BrevoEmailService {
         this.senderEmail = senderEmail == null ? "" : senderEmail.trim();
         this.senderName = senderName == null || senderName.isBlank() ? "ELYVANTRE" : senderName.trim();
         this.devLogOtp = devLogOtp;
+        this.siteUrl = (siteUrl == null || siteUrl.isBlank() ? "https://elyvantre-in.vercel.app" : siteUrl.trim())
+                .replaceAll("/+$", "");
     }
 
     public void sendPasswordResetOtp(String toEmail, String firstName, String otp) {
@@ -118,6 +122,177 @@ public class BrevoEmailService {
                     HttpStatus.BAD_GATEWAY,
                     "Unable to send OTP email right now. Please try again shortly."
             );
+        }
+    }
+
+    public void sendOrderPlacedEmail(com.ecommerce.backend.order.Order order) {
+        if (apiKey.isBlank() || senderEmail.isBlank() || order == null || order.getEmail() == null) {
+            return;
+        }
+        try {
+            String safeName = escapeHtml(order.getFirstName() == null ? "there" : order.getFirstName());
+            String html = """
+                    <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#faf9f7;color:#171717;border-radius:16px;border:1px solid #e7e1d7;">
+                      <div style="text-align:center;margin-bottom:20px;">
+                        <span style="display:inline-block;padding:8px 14px;background:#171717;color:#f3e6cc;border-radius:10px;font-weight:700;letter-spacing:3px;font-size:14px;">ELYVANTRE</span>
+                      </div>
+                      <h2 style="margin:0 0 10px;font-size:22px;">Order Confirmed!</h2>
+                      <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#525252;">
+                        Hi %s, thank you for shopping with ELYVANTRE. Your order <strong>%s</strong> has been placed successfully.
+                      </p>
+                      <div style="background:#ffffff;border:1px solid #e7e1d7;border-radius:12px;padding:16px;margin:16px 0;font-size:14px;">
+                        <p style="margin:0 0 6px;"><strong>Order Number:</strong> %s</p>
+                        <p style="margin:0 0 6px;"><strong>Payment Method:</strong> %s</p>
+                        <p style="margin:0;"><strong>Total Amount:</strong> ₹%s</p>
+                      </div>
+                      <div style="text-align:center;margin-top:24px;">
+                        <a href="%s/account/orders" style="display:inline-block;background:#171717;color:#f3e6cc;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:13px;font-weight:700;">Track Your Order</a>
+                      </div>
+                    </div>
+                    """.formatted(
+                    safeName,
+                    escapeHtml(order.getOrderNumber()),
+                    escapeHtml(order.getOrderNumber()),
+                    escapeHtml(String.valueOf(order.getPaymentMethod())),
+                    order.getTotal() == null ? "0.00" : order.getTotal().toPlainString(),
+                    siteUrl
+            );
+            sendEmailQuietly(order.getEmail(), "Order Confirmed: " + order.getOrderNumber(), html);
+        } catch (Exception ex) {
+            log.warn("Non-fatal: failed to send order placed email for {}", order.getOrderNumber(), ex);
+        }
+    }
+
+    public void sendOrderStatusEmail(com.ecommerce.backend.order.Order order) {
+        if (apiKey.isBlank() || senderEmail.isBlank() || order == null || order.getEmail() == null) {
+            return;
+        }
+        try {
+            String safeName = escapeHtml(order.getFirstName() == null ? "there" : order.getFirstName());
+            String status = String.valueOf(order.getStatus());
+            String trackingLine = (order.getTrackingId() != null && !order.getTrackingId().isBlank())
+                    ? "<p style=\"margin:6px 0 0;\"><strong>Tracking ID:</strong> " + escapeHtml(order.getTrackingId()) + "</p>"
+                    : "";
+            String html = """
+                    <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#faf9f7;color:#171717;border-radius:16px;border:1px solid #e7e1d7;">
+                      <div style="text-align:center;margin-bottom:20px;">
+                        <span style="display:inline-block;padding:8px 14px;background:#171717;color:#f3e6cc;border-radius:10px;font-weight:700;letter-spacing:3px;font-size:14px;">ELYVANTRE</span>
+                      </div>
+                      <h2 style="margin:0 0 10px;font-size:22px;">Order Status Updated: %s</h2>
+                      <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#525252;">
+                        Hi %s, your order <strong>%s</strong> is now <strong>%s</strong>.
+                      </p>
+                      <div style="background:#ffffff;border:1px solid #e7e1d7;border-radius:12px;padding:16px;margin:16px 0;font-size:14px;">
+                        <p style="margin:0;"><strong>Order Number:</strong> %s</p>
+                        %s
+                      </div>
+                      <div style="text-align:center;margin-top:24px;">
+                        <a href="%s/account/orders" style="display:inline-block;background:#171717;color:#f3e6cc;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:13px;font-weight:700;">View Order Details</a>
+                      </div>
+                    </div>
+                    """.formatted(
+                    escapeHtml(status),
+                    safeName,
+                    escapeHtml(order.getOrderNumber()),
+                    escapeHtml(status),
+                    escapeHtml(order.getOrderNumber()),
+                    trackingLine,
+                    siteUrl
+            );
+            sendEmailQuietly(order.getEmail(), "Order " + order.getOrderNumber() + " — " + status, html);
+        } catch (Exception ex) {
+            log.warn("Non-fatal: failed to send order status email for {}", order.getOrderNumber(), ex);
+        }
+    }
+
+    public void sendBackInStockEmail(String toEmail, String productName, String productSlug, String size, String color) {
+        if (apiKey.isBlank() || senderEmail.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "Brevo email service is not configured."
+            );
+        }
+        String variantInfo = (size != null && !size.isBlank()) || (color != null && !color.isBlank())
+                ? " (" + String.join(" / ", java.util.stream.Stream.of(size, color)
+                        .filter(v -> v != null && !v.isBlank()).toList()) + ")"
+                : "";
+        String url = siteUrl + "/products/" + (productSlug == null ? "" : productSlug);
+        String html = """
+                <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:32px 24px;background:#faf9f7;color:#171717;border-radius:16px;border:1px solid #e7e1d7;">
+                  <div style="text-align:center;margin-bottom:20px;">
+                    <span style="display:inline-block;padding:8px 14px;background:#171717;color:#f3e6cc;border-radius:10px;font-weight:700;letter-spacing:3px;font-size:14px;">ELYVANTRE</span>
+                  </div>
+                  <h2 style="margin:0 0 12px;font-size:22px;">It's Back in Stock!</h2>
+                  <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#525252;">
+                    Great news — <strong>%s%s</strong> is available again. Grab it before it sells out!
+                  </p>
+                  <div style="text-align:center;margin-top:24px;">
+                    <a href="%s" style="display:inline-block;background:#171717;color:#f3e6cc;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:13px;font-weight:700;">Shop Now</a>
+                  </div>
+                </div>
+                """.formatted(escapeHtml(productName), escapeHtml(variantInfo), url);
+
+        String payload = """
+                {
+                  "sender": {"name": "%s", "email": "%s"},
+                  "to": [{"email": "%s"}],
+                  "subject": "Back in Stock: %s",
+                  "htmlContent": "%s"
+                }
+                """.formatted(
+                escapeJson(senderName),
+                escapeJson(senderEmail),
+                escapeJson(toEmail),
+                escapeJson(productName),
+                escapeJson(html)
+        );
+
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BREVO_API_URL))
+                    .timeout(Duration.ofSeconds(15))
+                    .header("accept", "application/json")
+                    .header("content-type", "application/json")
+                    .header("api-key", apiKey)
+                    .POST(HttpRequest.BodyPublishers.ofString(payload, StandardCharsets.UTF_8))
+                    .build();
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Failed to deliver back-in-stock email.");
+            }
+        } catch (ResponseStatusException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Failed to deliver back-in-stock email.");
+        }
+    }
+
+    private void sendEmailQuietly(String toEmail, String subject, String htmlContent) throws Exception {
+        String payload = """
+                {
+                  "sender": {"name": "%s", "email": "%s"},
+                  "to": [{"email": "%s"}],
+                  "subject": "%s",
+                  "htmlContent": "%s"
+                }
+                """.formatted(
+                escapeJson(senderName),
+                escapeJson(senderEmail),
+                escapeJson(toEmail),
+                escapeJson(subject),
+                escapeJson(htmlContent)
+        );
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BREVO_API_URL))
+                .timeout(Duration.ofSeconds(12))
+                .header("accept", "application/json")
+                .header("content-type", "application/json")
+                .header("api-key", apiKey)
+                .POST(HttpRequest.BodyPublishers.ofString(payload, StandardCharsets.UTF_8))
+                .build();
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            log.warn("Brevo returned {} for email '{}': {}", response.statusCode(), subject, response.body());
         }
     }
 

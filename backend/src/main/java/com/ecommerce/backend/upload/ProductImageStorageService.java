@@ -26,6 +26,7 @@ import javax.imageio.stream.ImageOutputStream;
 
 import com.luciad.imageio.webp.WebPWriteParam;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -46,6 +47,12 @@ public class ProductImageStorageService {
 
         private final Path uploadDirectory;
         private final long maxFileSize;
+        private CloudinaryStorageService cloudinaryStorageService;
+
+        @Autowired(required = false)
+        public void setCloudinaryStorageService(CloudinaryStorageService cloudinaryStorageService) {
+                this.cloudinaryStorageService = cloudinaryStorageService;
+        }
 
         public ProductImageStorageService(
                         @Value("${app.upload.product-image-dir}") String uploadDirectory,
@@ -72,8 +79,16 @@ public class ProductImageStorageService {
         // =====================================================
 
         public ProductImageUploadResponse store(MultipartFile file) {
+                return store(file, "elyvantre/products");
+        }
+
+        public ProductImageUploadResponse store(MultipartFile file, String cloudFolder) {
 
                 validateFile(file);
+
+                if (cloudinaryStorageService != null && cloudinaryStorageService.isConfigured()) {
+                        return cloudinaryStorageService.upload(file, cloudFolder);
+                }
 
                 String originalFileName = StringUtils.cleanPath(
                                 file.getOriginalFilename() == null

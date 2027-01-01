@@ -8,11 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.ecommerce.backend.auth.reset.BrevoEmailService;
 import com.ecommerce.backend.coupon.CouponService;
 import com.ecommerce.backend.order.dto.CreateOrderRequest;
 import com.ecommerce.backend.order.dto.OrderItemRequest;
@@ -38,6 +40,12 @@ public class OrderService {
         private final UserRepository userRepository;
         private final CouponService couponService;
         private final ProductVariantRepository variantRepository;
+        private BrevoEmailService brevoEmailService;
+
+        @Autowired(required = false)
+        public void setBrevoEmailService(BrevoEmailService brevoEmailService) {
+                this.brevoEmailService = brevoEmailService;
+        }
 
         // Constructor
         public OrderService(
@@ -278,6 +286,10 @@ public class OrderService {
                                 couponQuote,
                                 user,
                                 savedOrder);
+
+                if (brevoEmailService != null) {
+                        brevoEmailService.sendOrderPlacedEmail(savedOrder);
+                }
 
                 // Convert Entity to Response
                 return toOrderResponse(savedOrder);
