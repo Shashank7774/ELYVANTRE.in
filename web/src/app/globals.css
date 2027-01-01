@@ -540,6 +540,69 @@
   }
 }
 
+@keyframes elv-letter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    letter-spacing: 0.42em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.26em;
+  }
+}
+
+@keyframes elv-hairline-expand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes elv-pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.15;
+  }
+}
+
+@keyframes elv-curtain-lift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -102%, 0);
+  }
+}
+
+.animate-letter-rise {
+  opacity: 0;
+  animation: elv-letter-rise 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hairline-expand {
+  transform-origin: center;
+  animation: elv-hairline-expand 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pulse-ring {
+  animation: elv-pulse-ring 2s ease-in-out infinite;
+}
+
+.animate-curtain-lift {
+  animation: elv-curtain-lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -565,7 +628,11 @@
   .card-sheen::after,
   .banner-sheen::before,
   .progress-gloss::after,
-  .logo-glint::after {
+  .logo-glint::after,
+  .animate-letter-rise,
+  .animate-hairline-expand,
+  .animate-pulse-ring,
+  .animate-curtain-lift {
     animation: none !important;
   }
 }

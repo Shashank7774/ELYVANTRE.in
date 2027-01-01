@@ -8,6 +8,7 @@ import MiniCartDrawer from "@/components/layout/MiniCartDrawer";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import BackToTop from "@/components/common/BackToTop";
 import RouteProgressBar from "@/components/common/RouteProgressBar";
+import BrandSplashLoader from "@/components/common/BrandSplashLoader";
 import GlobalCartToast from "@/components/common/GlobalCartToast";
 
 import { WishlistProvider } from "@/context/WishlistContext";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AuthProvider>
           <CartProvider>
             <WishlistProvider>
+              <BrandSplashLoader />
               <RouteProgressBar />
               <AnnouncementBar />
               <Navbar />
