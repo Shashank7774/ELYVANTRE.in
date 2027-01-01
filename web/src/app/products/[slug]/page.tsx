@@ -5,6 +5,7 @@ import { ChevronRight, Star } from "lucide-react";
 import { resolveProductImageUrl } from "@/lib/imageUtils";
 
 import ProductActions from "@/features/products/ProductActions";
+import ProductDetailsAccordion from "@/features/products/ProductDetailsAccordion";
 import ProductGallery from "@/features/products/ProductGallery";
 import ReviewSection from "@/features/reviews/ReviewSection";
 import RelatedProducts from "@/features/products/RelatedProducts";
@@ -132,6 +133,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
+    description:
+      product.description ||
+      `${product.brand} ${product.subcategory || product.category} from ELYVANTRE.`,
     brand: { "@type": "Brand", name: product.brand },
     image: resolveProductImageUrl(product.imageUrl),
     sku: `ELY-${product.id}`,
@@ -264,13 +268,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
               )}
             </div>
 
-            <p className="mt-6 text-sm leading-7 text-muted">
-              A carefully selected{" "}
-              {(product.subcategory || product.category).toLowerCase()} piece
-              designed for everyday comfort and effortless style from ELYVANTRE.
+            <p className="mt-5 text-sm leading-7 text-muted sm:mt-6">
+              {product.description?.trim() ||
+                `A carefully selected ${(product.subcategory || product.category).toLowerCase()} piece designed for everyday comfort and effortless style from ELYVANTRE.`}
             </p>
 
-            <div className="mt-6 flex items-center gap-2 text-sm">
+            <div className="mt-5 flex items-center gap-2 text-sm sm:mt-6">
               <span className="font-semibold">Availability:</span>
               {product.stock > 0 ? (
                 <span className="font-medium text-green-700">
@@ -282,6 +285,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
 
             {product.stock > 0 && <ProductActions product={product} />}
+
+            <ProductDetailsAccordion
+              description={product.description}
+              fabric={product.fabric}
+              fit={product.fit}
+              washCare={product.washCare}
+              occasion={product.occasion}
+              modelInfo={product.modelInfo}
+              brand={product.brand}
+              category={product.category}
+              subcategory={product.subcategory}
+            />
           </div>
         </div>
 

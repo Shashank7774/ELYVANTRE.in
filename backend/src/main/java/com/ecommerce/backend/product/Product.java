@@ -47,6 +47,25 @@ public class Product {
     @Column(name = "subcategory", length = 80)
     private String subcategory;
 
+    // Rich garment metadata (nullable for backward compatibility).
+    @Column(name = "description", length = 2000)
+    private String description;
+
+    @Column(name = "fabric", length = 200)
+    private String fabric;
+
+    @Column(name = "fit", length = 100)
+    private String fit;
+
+    @Column(name = "wash_care", length = 300)
+    private String washCare;
+
+    @Column(name = "occasion", length = 120)
+    private String occasion;
+
+    @Column(name = "model_info", length = 200)
+    private String modelInfo;
+
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
@@ -207,6 +226,19 @@ public class Product {
     public Integer getStock() {
         return stock;
     }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public String getFabric() { return fabric; }
+    public void setFabric(String fabric) { this.fabric = fabric; }
+    public String getFit() { return fit; }
+    public void setFit(String fit) { this.fit = fit; }
+    public String getWashCare() { return washCare; }
+    public void setWashCare(String washCare) { this.washCare = washCare; }
+    public String getOccasion() { return occasion; }
+    public void setOccasion(String occasion) { this.occasion = occasion; }
+    public String getModelInfo() { return modelInfo; }
+    public void setModelInfo(String modelInfo) { this.modelInfo = modelInfo; }
 
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }

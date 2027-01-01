@@ -204,6 +204,13 @@ public class AdminProductService {
                 request.stock()
         );
 
+        product.setDescription(normalizeOptionalText(request.description()));
+        product.setFabric(normalizeOptionalText(request.fabric()));
+        product.setFit(normalizeOptionalText(request.fit()));
+        product.setWashCare(normalizeOptionalText(request.washCare()));
+        product.setOccasion(normalizeOptionalText(request.occasion()));
+        product.setModelInfo(normalizeOptionalText(request.modelInfo()));
+
         // New products start with zero reviews/rating.
         product.setRating(
                 BigDecimal.ZERO
@@ -348,6 +355,12 @@ public class AdminProductService {
         if (request.gender() != null) product.setGender(normalizeOptionalText(request.gender()));
         if (request.ageGroup() != null) product.setAgeGroup(normalizeOptionalText(request.ageGroup()));
         if (request.subcategory() != null) product.setSubcategory(normalizeOptionalText(request.subcategory()));
+        if (request.description() != null) product.setDescription(normalizeOptionalText(request.description()));
+        if (request.fabric() != null) product.setFabric(normalizeOptionalText(request.fabric()));
+        if (request.fit() != null) product.setFit(normalizeOptionalText(request.fit()));
+        if (request.washCare() != null) product.setWashCare(normalizeOptionalText(request.washCare()));
+        if (request.occasion() != null) product.setOccasion(normalizeOptionalText(request.occasion()));
+        if (request.modelInfo() != null) product.setModelInfo(normalizeOptionalText(request.modelInfo()));
 
         // -----------------------------------------------------
         // PRICE
@@ -575,7 +588,13 @@ public class AdminProductService {
                 product.getGender(),
                 product.getAgeGroup(),
                 product.getSubcategory(),
-                product.isActive()
+                product.isActive(),
+                product.getDescription(),
+                product.getFabric(),
+                product.getFit(),
+                product.getWashCare(),
+                product.getOccasion(),
+                product.getModelInfo()
         );
     }
 

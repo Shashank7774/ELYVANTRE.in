@@ -17,6 +17,12 @@ export type AdminProduct = {
   gender?: string | null;
   ageGroup?: string | null;
   subcategory?: string | null;
+  description?: string | null;
+  fabric?: string | null;
+  fit?: string | null;
+  washCare?: string | null;
+  occasion?: string | null;
+  modelInfo?: string | null;
   version: number;
   active: boolean;
 };
@@ -42,6 +48,12 @@ export type CreateAdminProductRequest = {
   gender?: string;
   ageGroup?: string;
   subcategory?: string;
+  description?: string;
+  fabric?: string;
+  fit?: string;
+  washCare?: string;
+  occasion?: string;
+  modelInfo?: string;
 };
 
 export type UpdateAdminProductRequest = {
@@ -57,6 +69,12 @@ export type UpdateAdminProductRequest = {
   gender?: string;
   ageGroup?: string;
   subcategory?: string;
+  description?: string;
+  fabric?: string;
+  fit?: string;
+  washCare?: string;
+  occasion?: string;
+  modelInfo?: string;
 };
 
 export type ProductImageUploadResponse = {

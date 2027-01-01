@@ -36,6 +36,18 @@ public record AdminProductResponse(
 
         String subcategory,
 
-        boolean active
+        boolean active,
+
+        String description,
+
+        String fabric,
+
+        String fit,
+
+        String washCare,
+
+        String occasion,
+
+        String modelInfo
 ) {
 }

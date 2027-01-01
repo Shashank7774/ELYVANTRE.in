@@ -160,9 +160,15 @@ public class SecurityConfig {
                 // Public Product APIs & Uploaded Media
                 // --------------------------------------
 
-                auth.requestMatchers(HttpMethod.GET, "/api/health").permitAll();
+                auth.requestMatchers(
+                        HttpMethod.GET,
+                        "/api/health"
+                ).permitAll();
 
-                auth.requestMatchers(HttpMethod.HEAD, "/api/health").permitAll();
+                auth.requestMatchers(
+                        HttpMethod.HEAD,
+                        "/api/health"
+                ).permitAll();
 
                 auth.requestMatchers(
                         HttpMethod.GET,
@@ -190,7 +196,9 @@ public class SecurityConfig {
 
                 auth.requestMatchers(
                         HttpMethod.POST,
-                        "/api/stock-alerts"
+                        "/api/stock-alerts",
+                        "/api/newsletter/subscribe",
+                        "/api/contact"
                 ).permitAll();
 
                 // --------------------------------------

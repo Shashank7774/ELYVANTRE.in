@@ -326,7 +326,13 @@ public class ProductService {
                 product.getStock(),
                 product.getGender(),
                 product.getAgeGroup(),
-                product.getSubcategory()
+                product.getSubcategory(),
+                product.getDescription(),
+                product.getFabric(),
+                product.getFit(),
+                product.getWashCare(),
+                product.getOccasion(),
+                product.getModelInfo()
         );
     }
 }

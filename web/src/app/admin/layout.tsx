@@ -7,6 +7,7 @@ import {
   Boxes,
   ClipboardList,
   ExternalLink,
+  Inbox,
   LayoutDashboard,
   Loader2,
   LogOut,
@@ -61,6 +62,7 @@ const NAV_GROUPS = [
         exact: false,
       },
       { name: "Reviews", href: "/admin/reviews", icon: Star, exact: false },
+      { name: "Inbox & Newsletter", href: "/admin/inbox", icon: Inbox, exact: false },
     ],
   },
   {

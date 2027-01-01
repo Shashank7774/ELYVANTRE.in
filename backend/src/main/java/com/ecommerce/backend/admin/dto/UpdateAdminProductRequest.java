@@ -64,6 +64,24 @@ public record UpdateAdminProductRequest(
         String ageGroup,
 
         @Size(max = 80, message = "Subcategory must not exceed 80 characters")
-        String subcategory
+        String subcategory,
+
+        @Size(max = 2000, message = "Description must not exceed 2000 characters")
+        String description,
+
+        @Size(max = 200, message = "Fabric must not exceed 200 characters")
+        String fabric,
+
+        @Size(max = 100, message = "Fit must not exceed 100 characters")
+        String fit,
+
+        @Size(max = 300, message = "Wash care must not exceed 300 characters")
+        String washCare,
+
+        @Size(max = 120, message = "Occasion must not exceed 120 characters")
+        String occasion,
+
+        @Size(max = 200, message = "Model info must not exceed 200 characters")
+        String modelInfo
 ) {
 }

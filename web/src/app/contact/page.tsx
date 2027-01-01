@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Clock } from "lucide-react";
 
 import InfoPageLayout from "@/components/common/InfoPageLayout";
+import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us | ELYVANTRE",
@@ -53,8 +54,10 @@ export default function ContactPage() {
       <p className="mt-8 text-sm leading-7 text-muted">
         For faster resolution regarding an existing order, please include your{" "}
         <span className="font-semibold text-[#201e1b]">order number</span> in
-        your email subject line.
+        the form below.
       </p>
+
+      <ContactForm />
     </InfoPageLayout>
   );
 }

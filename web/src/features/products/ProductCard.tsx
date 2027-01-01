@@ -20,6 +20,12 @@ export type Product = {
   gender?: string | null;
   ageGroup?: string | null;
   subcategory?: string | null;
+  description?: string | null;
+  fabric?: string | null;
+  fit?: string | null;
+  washCare?: string | null;
+  occasion?: string | null;
+  modelInfo?: string | null;
   price: number;
   originalPrice: number;
   rating: number;

@@ -32,7 +32,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
             "POST:/api/coupons/validate", new Rule(20, "coupon"),
             "POST:/api/auth/forgot-password/send-otp", new Rule(5, "forgot-send"),
             "POST:/api/auth/forgot-password/verify-otp", new Rule(10, "forgot-verify"),
-            "POST:/api/auth/forgot-password/reset-password", new Rule(6, "forgot-reset")
+            "POST:/api/auth/forgot-password/reset-password", new Rule(6, "forgot-reset"),
+            "POST:/api/newsletter/subscribe", new Rule(6, "newsletter"),
+            "POST:/api/contact", new Rule(5, "contact")
     );
 
     private final Map<String, Deque<Long>> buckets = new ConcurrentHashMap<>();

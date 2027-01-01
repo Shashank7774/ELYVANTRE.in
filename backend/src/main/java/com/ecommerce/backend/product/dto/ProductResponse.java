@@ -17,6 +17,12 @@ public record ProductResponse(
         Integer stock,
         String gender,
         String ageGroup,
-        String subcategory
+        String subcategory,
+        String description,
+        String fabric,
+        String fit,
+        String washCare,
+        String occasion,
+        String modelInfo
 ) {
 }

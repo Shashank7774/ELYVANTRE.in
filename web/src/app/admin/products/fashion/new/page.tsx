@@ -143,6 +143,12 @@ export default function NewFashionProductPage() {
     originalPrice: "",
     imageUrl: "",
     badge: "",
+    description: "",
+    fabric: "",
+    fit: "",
+    washCare: "",
+    occasion: "",
+    modelInfo: "",
   });
   const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
 
@@ -416,6 +422,12 @@ export default function NewFashionProductPage() {
         gender: form.gender,
         ageGroup: form.ageGroup,
         subcategory: form.subcategory,
+        description: form.description.trim() || undefined,
+        fabric: form.fabric.trim() || undefined,
+        fit: form.fit.trim() || undefined,
+        washCare: form.washCare.trim() || undefined,
+        occasion: form.occasion.trim() || undefined,
+        modelInfo: form.modelInfo.trim() || undefined,
       });
 
       createdProductId = product.id;
@@ -670,6 +682,85 @@ export default function NewFashionProductPage() {
                     setForm((p) => ({ ...p, badge: e.target.value }))
                   }
                   placeholder="New, Bestseller, Limited"
+                  className="mt-1.5 w-full rounded-xl border border-border px-3.5 py-2.5 text-sm outline-none focus:border-[#9a8060]"
+                />
+              </label>
+
+              <label className="text-xs font-semibold text-[#201e1b] sm:col-span-2">
+                Description (optional)
+                <textarea
+                  rows={3}
+                  maxLength={2000}
+                  value={form.description}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, description: e.target.value }))
+                  }
+                  placeholder="Describe the drape, texture, styling details, and comfort..."
+                  className="mt-1.5 w-full rounded-xl border border-border px-3.5 py-2.5 text-sm outline-none focus:border-[#9a8060]"
+                />
+              </label>
+
+              <label className="text-xs font-semibold text-[#201e1b]">
+                Fabric / Material (optional)
+                <input
+                  maxLength={200}
+                  value={form.fabric}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, fabric: e.target.value }))
+                  }
+                  placeholder="100% Breathable Linen / Cotton Blend"
+                  className="mt-1.5 w-full rounded-xl border border-border px-3.5 py-2.5 text-sm outline-none focus:border-[#9a8060]"
+                />
+              </label>
+
+              <label className="text-xs font-semibold text-[#201e1b]">
+                Fit (optional)
+                <input
+                  maxLength={100}
+                  value={form.fit}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, fit: e.target.value }))
+                  }
+                  placeholder="Relaxed Fit / Slim Fit / Regular Fit"
+                  className="mt-1.5 w-full rounded-xl border border-border px-3.5 py-2.5 text-sm outline-none focus:border-[#9a8060]"
+                />
+              </label>
+
+              <label className="text-xs font-semibold text-[#201e1b]">
+                Occasion (optional)
+                <input
+                  maxLength={120}
+                  value={form.occasion}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, occasion: e.target.value }))
+                  }
+                  placeholder="Everyday, Smart Casual, Festive"
+                  className="mt-1.5 w-full rounded-xl border border-border px-3.5 py-2.5 text-sm outline-none focus:border-[#9a8060]"
+                />
+              </label>
+
+              <label className="text-xs font-semibold text-[#201e1b]">
+                Model Info (optional)
+                <input
+                  maxLength={200}
+                  value={form.modelInfo}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, modelInfo: e.target.value }))
+                  }
+                  placeholder="Model is 6'0 wearing size M"
+                  className="mt-1.5 w-full rounded-xl border border-border px-3.5 py-2.5 text-sm outline-none focus:border-[#9a8060]"
+                />
+              </label>
+
+              <label className="text-xs font-semibold text-[#201e1b] sm:col-span-2">
+                Wash Care (optional)
+                <input
+                  maxLength={300}
+                  value={form.washCare}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, washCare: e.target.value }))
+                  }
+                  placeholder="Gentle machine wash cold. Do not bleach. Dry in shade."
                   className="mt-1.5 w-full rounded-xl border border-border px-3.5 py-2.5 text-sm outline-none focus:border-[#9a8060]"
                 />
               </label>

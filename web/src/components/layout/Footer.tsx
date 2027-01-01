@@ -51,12 +51,62 @@ const socialLinks = [
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState<"success" | "error" | "">("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setMessage(
-      "Newsletter signup is not connected yet. Please check back soon.",
-    );
+    const cleaned = email.trim().toLowerCase();
+    if (!cleaned || submitting) return;
+
+    const apiBase = `${
+      process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"
+    }/api`;
+
+    try {
+      setSubmitting(true);
+      setMessage("");
+      setMessageType("");
+
+      await fetch(`${apiBase}/auth/csrf`, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      });
+      const cookie = document.cookie
+        .split(";")
+        .find((entry) => entry.trim().startsWith("XSRF-TOKEN="));
+      const csrfHeaders: Record<string, string> = cookie
+        ? {
+            "X-XSRF-TOKEN": decodeURIComponent(
+              cookie.split("=").slice(1).join("=").trim()
+            ),
+          }
+        : {};
+
+      const res = await fetch(`${apiBase}/newsletter/subscribe`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", ...csrfHeaders },
+        body: JSON.stringify({ email: cleaned }),
+      });
+      const data = (await res.json().catch(() => null)) as { message?: string } | null;
+      if (!res.ok) {
+        throw new Error(data?.message || "Unable to subscribe right now.");
+      }
+      setMessage(
+        data?.message || "Thank you for subscribing to ELYVANTRE updates!"
+      );
+      setMessageType("success");
+      setEmail("");
+    } catch (err) {
+      setMessage(
+        err instanceof Error ? err.message : "Unable to subscribe right now."
+      );
+      setMessageType("error");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -103,14 +153,25 @@ export default function Footer() {
 
                 <button
                   type="submit"
-                  className="h-12 rounded-full bg-white px-6 text-sm font-semibold text-black transition hover:bg-white/90"
+                  disabled={submitting}
+                  className="h-12 rounded-full bg-white px-6 text-sm font-semibold text-black transition hover:bg-white/90 disabled:opacity-60"
                 >
-                  Subscribe
+                  {submitting ? "Saving..." : "Subscribe"}
                 </button>
               </form>
 
               {message && (
-                <p className="mt-3 text-xs text-white/50">{message}</p>
+                <p
+                  className={`mt-3 text-xs ${
+                    messageType === "error"
+                      ? "text-red-300"
+                      : messageType === "success"
+                      ? "text-emerald-300"
+                      : "text-white/50"
+                  }`}
+                >
+                  {message}
+                </p>
               )}
             </div>
           </div>
