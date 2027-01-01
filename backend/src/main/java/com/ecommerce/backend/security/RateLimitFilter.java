@@ -29,7 +29,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final Map<String, Rule> RULES = Map.of(
             "POST:/api/auth/login", new Rule(10, "login"),
             "POST:/api/auth/register", new Rule(6, "register"),
-            "POST:/api/coupons/validate", new Rule(20, "coupon")
+            "POST:/api/coupons/validate", new Rule(20, "coupon"),
+            "POST:/api/auth/forgot-password/send-otp", new Rule(5, "forgot-send"),
+            "POST:/api/auth/forgot-password/verify-otp", new Rule(10, "forgot-verify"),
+            "POST:/api/auth/forgot-password/reset-password", new Rule(6, "forgot-reset")
     );
 
     private final Map<String, Deque<Long>> buckets = new ConcurrentHashMap<>();

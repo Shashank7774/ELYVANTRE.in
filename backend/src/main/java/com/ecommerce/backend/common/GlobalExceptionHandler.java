@@ -131,6 +131,46 @@ public class GlobalExceptionHandler {
     }
 
     // ==========================================
+    // Spring Security Authentication Error
+    // ==========================================
+
+    @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
+    public ResponseEntity<ErrorResponse>
+    handleAuthenticationException(
+            org.springframework.security.core.AuthenticationException exception
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(new ErrorResponse(
+                        HttpStatus.UNAUTHORIZED.value(),
+                        "Invalid email or password.",
+                        OffsetDateTime.now()
+                ));
+    }
+
+    // ==========================================
+    // ResponseStatusException (preserve exact status & message)
+    // ==========================================
+
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public ResponseEntity<ErrorResponse>
+    handleResponseStatusException(
+            org.springframework.web.server.ResponseStatusException exception
+    ) {
+        int status = exception.getStatusCode().value();
+        String message = exception.getReason() != null
+                ? exception.getReason()
+                : "Request could not be completed.";
+        return ResponseEntity
+                .status(status)
+                .body(new ErrorResponse(
+                        status,
+                        message,
+                        OffsetDateTime.now()
+                ));
+    }
+
+    // ==========================================
     // Generic Error
     // ==========================================
 

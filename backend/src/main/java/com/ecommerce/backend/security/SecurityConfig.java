@@ -140,7 +140,8 @@ public class SecurityConfig {
                 auth.requestMatchers(
                         "/api/auth/login",
                         "/api/auth/register",
-                        "/api/auth/csrf"
+                        "/api/auth/csrf",
+                        "/api/auth/forgot-password/**"
                 ).permitAll();
 
                 // --------------------------------------

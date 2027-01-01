@@ -39,7 +39,6 @@ export default function LoginForm() {
   const [email, setEmail] = useState(registeredEmail);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [showForgotHelp, setShowForgotHelp] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -215,13 +214,12 @@ export default function LoginForm() {
                 >
                   Password
                 </label>
-                <button
-                  type="button"
-                  onClick={() => setShowForgotHelp((prev) => !prev)}
+                <Link
+                  href="/forgot-password"
                   className="text-xs font-medium text-[#8c6b3f] hover:underline"
                 >
                   Forgot password?
-                </button>
+                </Link>
               </div>
 
               <div className="relative">
@@ -253,19 +251,6 @@ export default function LoginForm() {
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
-
-              {showForgotHelp && (
-                <div className="animate-dropdown-in mt-2.5 rounded-xl border border-[#e7e1d7] bg-[#faf9f7] px-3.5 py-2.5 text-xs leading-5 text-muted">
-                  Self-service password reset isn’t enabled yet. Reach out via{" "}
-                  <Link
-                    href="/contact"
-                    className="font-semibold text-[#8c6b3f] underline underline-offset-2"
-                  >
-                    Customer Support
-                  </Link>{" "}
-                  for assistance.
-                </div>
-              )}
             </div>
 
             <button

@@ -337,3 +337,92 @@ export async function logout(): Promise<void> {
     throw new Error(message);
   }
 }
+
+// ==========================================
+// Forgot Password (Email OTP)
+// ==========================================
+
+export async function sendPasswordResetOtp(
+  email: string
+): Promise<{ message: string }> {
+  await getCsrfToken();
+  const csrfToken = getXsrfToken();
+
+  const response = await fetch(`${API_BASE_URL}/auth/forgot-password/send-otp`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-XSRF-TOKEN": csrfToken,
+    },
+    credentials: "include",
+    cache: "no-store",
+    body: JSON.stringify({ email }),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      await getErrorMessage(response, "Unable to send OTP right now.")
+    );
+  }
+
+  return response.json();
+}
+
+export async function verifyPasswordResetOtp(
+  email: string,
+  otp: string
+): Promise<{ resetToken: string; message: string }> {
+  await getCsrfToken();
+  const csrfToken = getXsrfToken();
+
+  const response = await fetch(
+    `${API_BASE_URL}/auth/forgot-password/verify-otp`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-XSRF-TOKEN": csrfToken,
+      },
+      credentials: "include",
+      cache: "no-store",
+      body: JSON.stringify({ email, otp }),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(await getErrorMessage(response, "Invalid OTP."));
+  }
+
+  return response.json();
+}
+
+export async function resetPasswordWithToken(
+  email: string,
+  resetToken: string,
+  newPassword: string
+): Promise<{ message: string }> {
+  await getCsrfToken();
+  const csrfToken = getXsrfToken();
+
+  const response = await fetch(
+    `${API_BASE_URL}/auth/forgot-password/reset-password`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-XSRF-TOKEN": csrfToken,
+      },
+      credentials: "include",
+      cache: "no-store",
+      body: JSON.stringify({ email, resetToken, newPassword }),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      await getErrorMessage(response, "Unable to reset password.")
+    );
+  }
+
+  return response.json();
+}
