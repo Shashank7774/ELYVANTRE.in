@@ -71,7 +71,7 @@ export default function CouponPickerDrawer({
       aria-label="Available coupons"
     >
       <div className="flex-1" onClick={onClose} aria-hidden="true" />
-      <aside className="animate-drawer-in flex h-full w-full max-w-md flex-col border-l border-white/60 bg-white shadow-2xl">
+      <aside className="animate-drawer-in flex h-[100dvh] w-full max-w-md flex-col border-l border-white/60 bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl">
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
           <div className="flex items-center gap-2.5">
             <TicketPercent size={20} className="text-[#9a8060]" />
@@ -94,7 +94,7 @@ export default function CouponPickerDrawer({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
           {loading ? (
             <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted">
               <Loader2 size={18} className="animate-spin" /> Loading offers...

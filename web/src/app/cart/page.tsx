@@ -425,7 +425,7 @@ function CartToast({
 
   return (
     <div
-      className="fixed bottom-5 left-1/2 z-[100] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 sm:bottom-7"
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 z-[100] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 lg:bottom-7"
       role="status"
       aria-live="polite"
     >

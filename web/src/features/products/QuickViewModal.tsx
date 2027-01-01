@@ -117,7 +117,7 @@ export default function QuickViewModal({
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="animate-modal-in relative grid w-full max-w-3xl overflow-hidden rounded-[2rem] border border-white/60 bg-white shadow-2xl md:grid-cols-2"
+        className="animate-modal-in relative grid max-h-[90dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-[1.75rem] border border-white/60 bg-white shadow-2xl sm:rounded-[2rem] md:grid-cols-2"
       >
         <button
           type="button"

@@ -631,13 +631,13 @@ export default function CollectionCatalog({
 
       {/* Mobile Slide-Up Filter Bottom Sheet Drawer */}
       {mobileDrawerOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/45 backdrop-blur-[2px] lg:hidden">
+        <div className="fixed inset-0 z-[85] flex flex-col justify-end bg-black/45 backdrop-blur-[2px] lg:hidden">
           <div
             className="flex-1"
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
           />
-          <div className="animate-sheet-up max-h-[85vh] overflow-y-auto rounded-t-[2rem] bg-white px-5 pb-8 pt-4 shadow-2xl">
+          <div className="animate-sheet-up max-h-[86dvh] overflow-y-auto overscroll-contain rounded-t-[2rem] bg-white px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-4 shadow-2xl">
             <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-neutral-200" />
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">

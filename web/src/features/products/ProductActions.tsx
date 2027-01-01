@@ -476,7 +476,7 @@ export default function ProductActions({ product }: ProductActionsProps) {
 
       {/* Sticky Mobile Add-to-Cart Bar */}
       {showStickyBar && (
-        <div className="fixed inset-x-0 bottom-16 z-40 border-t border-[#e7e1d7] bg-white/95 px-4 py-3 shadow-2xl backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 border-t border-[#e7e1d7] bg-white/95 px-4 py-2.5 shadow-2xl backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-[#171717]">

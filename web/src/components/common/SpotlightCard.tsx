@@ -21,6 +21,12 @@ export default function SpotlightCard({
   const [tiltTransform, setTiltTransform] = useState("");
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -51,7 +57,7 @@ export default function SpotlightCard({
       style={{
         transform: tiltTransform || undefined,
       }}
-      className={`relative overflow-hidden transition-transform duration-300 ease-out will-change-transform ${className}`}
+      className={`relative overflow-hidden transition-transform duration-300 ease-out lg:will-change-transform ${className}`}
     >
       {/* Cursor-following radial spotlight */}
       <div

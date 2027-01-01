@@ -62,7 +62,7 @@ export default function MiniCartDrawer() {
         aria-hidden="true"
       />
 
-      <aside className="animate-drawer-in flex h-full w-full max-w-md flex-col border-l border-white/60 bg-white/95 shadow-2xl backdrop-blur-xl">
+      <aside className="animate-drawer-in flex h-[100dvh] w-full max-w-md flex-col border-l border-white/60 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/80 px-6 py-5">
           <div className="flex items-center gap-2.5">
@@ -114,7 +114,7 @@ export default function MiniCartDrawer() {
         </div>
 
         {/* Items */}
-        <div className="flex-1 overflow-y-auto px-6 py-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f1efeb] text-[#9a8060]">

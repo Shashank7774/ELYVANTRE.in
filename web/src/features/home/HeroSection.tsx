@@ -1,21 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles, MoveUpRight } from "lucide-react";
 
 import MagneticWrap from "@/components/common/MagneticWrap";
 
 export default function HeroSection() {
-  const [parallaxY, setParallaxY] = useState(0);
+  const frameRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const canParallax = window.matchMedia(
+      "(min-width: 1024px) and (hover: hover)"
+    ).matches;
+    if (!canParallax) return;
+
+    let rafId = 0;
     const onScroll = () => {
-      const y = Math.min(window.scrollY, 700);
-      setParallaxY(y * 0.08);
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        if (!frameRef.current) return;
+        const y = Math.min(window.scrollY, 700) * 0.08;
+        frameRef.current.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -23,7 +37,7 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute -left-36 top-16 h-80 w-80 rounded-full border border-[#c6a77a]/30" />
       <div className="pointer-events-none absolute -left-20 top-32 h-64 w-64 rounded-full border border-[#c6a77a]/25" />
 
-      <div className="relative z-10 mx-auto grid min-h-[640px] max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.02fr_.98fr] lg:gap-6 lg:px-10 lg:py-16">
+      <div className="relative z-10 mx-auto grid min-h-[540px] max-w-7xl items-center gap-8 px-4 py-10 sm:min-h-[640px] sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-6 lg:px-10 lg:py-16">
         {/* Left Editorial Copy (Staggered Entrance) */}
         <div className="relative z-10 max-w-2xl py-4 lg:py-10">
           <div className="animate-fade-up mb-7 inline-flex items-center gap-2 rounded-full border border-[#b49a75]/35 bg-white/75 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6f604e] shadow-sm backdrop-blur">
@@ -34,7 +48,7 @@ export default function HeroSection() {
             ELYVANTRE · STYLE, YOUR WAY
           </p>
 
-          <h1 className="animate-fade-up delay-150 max-w-xl text-[3.25rem] font-medium leading-[.98] tracking-[-0.07em] text-[#1b1a18] sm:text-7xl lg:text-[5.5rem]">
+          <h1 className="animate-fade-up delay-150 max-w-xl text-[2.65rem] font-medium leading-[1.02] tracking-[-0.06em] text-[#1b1a18] sm:text-7xl sm:leading-[.98] sm:tracking-[-0.07em] lg:text-[5.5rem]">
             Made for your{" "}
             <span className="text-gold-shimmer font-serif font-normal italic tracking-[-0.02em]">
               everyday.
@@ -75,15 +89,15 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Editorial Fashion Frame with Subtle Scroll Parallax */}
+        {/* Right Editorial Fashion Frame with Subtle Desktop-Only Parallax */}
         <div
-          className="animate-fade-in delay-150 relative mx-auto flex min-h-[430px] w-full max-w-[560px] items-center justify-center sm:min-h-[530px] lg:min-h-[580px]"
-          style={{ transform: `translate3d(0, ${parallaxY.toFixed(1)}px, 0)` }}
+          ref={frameRef}
+          className="animate-fade-in delay-150 relative mx-auto flex min-h-[380px] w-full max-w-[560px] items-center justify-center sm:min-h-[530px] lg:min-h-[580px]"
         >
-          <div className="absolute right-[8%] top-[7%] h-32 w-32 rounded-full bg-[#d8c7ad]/65 blur-2xl sm:h-44 sm:w-44" />
-          <div className="absolute bottom-[7%] left-[4%] h-40 w-40 rounded-full bg-[#c6b9a7]/45 blur-3xl" />
+          <div className="absolute right-[8%] top-[7%] h-28 w-28 rounded-full bg-[#d8c7ad]/55 blur-xl sm:h-44 sm:w-44 sm:blur-2xl" />
+          <div className="absolute bottom-[7%] left-[4%] h-32 w-32 rounded-full bg-[#c6b9a7]/35 blur-2xl sm:h-40 sm:w-40 sm:blur-3xl" />
 
-          <div className="card-sheen group relative h-[390px] w-[min(84%,385px)] overflow-hidden rounded-t-[48%] rounded-b-[2rem] border-[8px] border-white/80 bg-[linear-gradient(150deg,#d9d0c3_0%,#b6a592_48%,#8f8174_100%)] shadow-[0_35px_80px_rgba(73,59,43,.22)] sm:h-[490px] sm:w-[375px]">
+          <div className="card-sheen group relative h-[350px] w-[min(86%,340px)] overflow-hidden rounded-t-[48%] rounded-b-[2rem] border-[6px] border-white/80 bg-[linear-gradient(150deg,#d9d0c3_0%,#b6a592_48%,#8f8174_100%)] shadow-[0_25px_60px_rgba(73,59,43,.2)] sm:h-[490px] sm:w-[375px] sm:border-[8px] sm:shadow-[0_35px_80px_rgba(73,59,43,.22)]">
             <img
               src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
               alt="ELYVANTRE everyday clothing collection"
@@ -100,18 +114,18 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="animate-float-slow absolute right-0 top-[14%] rounded-2xl border border-white/80 bg-white/90 px-4 py-3.5 shadow-xl shadow-black/8 backdrop-blur-md sm:right-2">
-            <p className="text-[9px] font-semibold uppercase tracking-[.22em] text-[#8c795e]">
+          <div className="animate-float-slow absolute right-1 top-[8%] rounded-2xl border border-white/80 bg-white/92 px-3 py-2.5 shadow-lg shadow-black/8 backdrop-blur-md sm:right-2 sm:top-[14%] sm:px-4 sm:py-3.5 sm:shadow-xl">
+            <p className="text-[8px] font-semibold uppercase tracking-[.2em] text-[#8c795e] sm:text-[9px] sm:tracking-[.22em]">
               Style note
             </p>
-            <p className="mt-0.5 font-serif text-xl italic text-[#28241f]">
+            <p className="mt-0.5 font-serif text-base italic text-[#28241f] sm:text-xl">
               Wear it your way
             </p>
           </div>
 
           <Link
             href="/womens-wear"
-            className="btn-gloss group absolute bottom-[7%] left-0 flex items-center gap-2 rounded-full border border-[#a18c70]/35 bg-[#f7f3ec]/95 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[.18em] text-[#645744] shadow-lg backdrop-blur transition hover:-translate-y-0.5 hover:bg-white sm:left-2"
+            className="btn-gloss group absolute bottom-[4%] left-1 flex items-center gap-1.5 rounded-full border border-[#a18c70]/35 bg-[#f7f3ec]/95 px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[.14em] text-[#645744] shadow-lg backdrop-blur transition hover:-translate-y-0.5 hover:bg-white sm:bottom-[7%] sm:left-2 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[10px] sm:tracking-[.18em]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#c6a77a]" />
             5 Collections · Explore

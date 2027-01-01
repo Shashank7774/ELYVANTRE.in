@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 
 import MagneticWrap from "@/components/common/MagneticWrap";
 
 export default function BackToTop() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const isProductPage = pathname.startsWith("/products/");
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 480);
@@ -18,7 +21,13 @@ export default function BackToTop() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-20 right-4 z-40 lg:bottom-6 lg:right-6">
+    <div
+      className={`fixed right-4 z-40 lg:bottom-6 lg:right-6 ${
+        isProductPage
+          ? "bottom-[calc(9.25rem+env(safe-area-inset-bottom))]"
+          : "bottom-[calc(5rem+env(safe-area-inset-bottom))]"
+      }`}
+    >
       <MagneticWrap strength={0.28}>
         <button
           type="button"

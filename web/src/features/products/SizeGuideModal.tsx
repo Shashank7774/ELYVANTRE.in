@@ -140,7 +140,7 @@ export default function SizeGuideModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-[2rem] bg-white shadow-2xl"
+        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-[1.75rem] bg-white shadow-2xl sm:rounded-[2rem]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-border px-6 py-5">

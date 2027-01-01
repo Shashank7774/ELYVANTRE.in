@@ -21,9 +21,15 @@ export default function GlobalCartToast() {
   // Cart page already renders its own dedicated toast
   if (!cartNotice || pathname === "/cart") return null;
 
+  const isProductPage = pathname.startsWith("/products/");
+
   return (
     <div
-      className="animate-toast-in fixed bottom-24 left-1/2 z-[90] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 lg:bottom-6 lg:left-auto lg:right-6 lg:translate-x-0"
+      className={`animate-toast-in fixed left-1/2 z-[90] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 lg:bottom-6 lg:left-auto lg:right-6 lg:translate-x-0 ${
+        isProductPage
+          ? "bottom-[calc(9.5rem+env(safe-area-inset-bottom))]"
+          : "bottom-[calc(5rem+env(safe-area-inset-bottom))]"
+      }`}
       role="status"
       aria-live="polite"
     >

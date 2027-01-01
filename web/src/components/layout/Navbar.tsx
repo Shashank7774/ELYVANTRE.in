@@ -130,6 +130,16 @@ export default function Navbar() {
     };
   }, []);
 
+  // Lock background page scroll while mobile navigation menu is open
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
+
   // Debounced live search suggestions
   useEffect(() => {
     const trimmed = searchQuery.trim();
@@ -222,7 +232,7 @@ export default function Navbar() {
           : "border-black/5 bg-white/95 shadow-sm backdrop-blur-lg"
       }`}
     >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-8 lg:px-10">
         {/* Mobile Menu Button */}
         <button
           type="button"
@@ -591,7 +601,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation with Expandable Subcategory Accordion */}
       {menuOpen && (
-        <div className="animate-dropdown-in max-h-[calc(100vh-110px)] overflow-y-auto border-t border-neutral-100 bg-white px-5 py-6 shadow-xl lg:hidden">
+        <div className="animate-dropdown-in max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-t border-neutral-100 bg-white px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-5 shadow-xl lg:hidden">
           <nav className="flex flex-col gap-1">
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-400">
               Explore ELYVANTRE

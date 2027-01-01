@@ -228,7 +228,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           aria-modal="true"
           aria-label="Admin navigation drawer"
         >
-          <aside className="h-full w-72 max-w-[85vw] bg-[#171717] shadow-2xl">
+          <aside className="h-[100dvh] w-72 max-w-[85vw] bg-[#171717] pb-[env(safe-area-inset-bottom)] shadow-2xl">
             <div className="flex justify-end px-3 pt-3">
               <button
                 type="button"

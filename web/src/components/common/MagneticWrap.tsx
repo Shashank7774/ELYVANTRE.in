@@ -17,6 +17,12 @@ export default function MagneticWrap({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

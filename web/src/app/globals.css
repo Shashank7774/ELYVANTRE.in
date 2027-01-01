@@ -56,6 +56,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -63,12 +64,21 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   button,
   a {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   button {
@@ -512,6 +522,22 @@
 
 .group\/logo:hover .logo-glint::after {
   animation: elv-gloss-sweep 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Keep mobile scrolling silky smooth (60fps) by disabling heavy ambient sheen loops on small/touch devices */
+@media (max-width: 767px), (hover: none) {
+  .banner-sheen::before,
+  .btn-gloss-auto::after,
+  .btn-gloss::after,
+  .card-sheen::after,
+  .logo-glint::after {
+    animation: none !important;
+    content: none !important;
+  }
+
+  .animate-float-slow {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -150,10 +150,10 @@ export default function LookbookSection() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Interactive Hotspot Canvas */}
         <div
-          className={`banner-sheen relative min-h-[380px] overflow-hidden rounded-[2rem] bg-gradient-to-br ${look.gradient} p-8 text-white shadow-2xl shadow-black/15 lg:col-span-8 lg:min-h-[460px]`}
+          className={`banner-sheen relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br ${look.gradient} p-6 text-white shadow-2xl shadow-black/15 sm:p-8 lg:col-span-8 lg:min-h-[460px]`}
         >
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/15" />
-          <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-white/5 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-16 h-60 w-60 rounded-full bg-white/5 blur-xl sm:h-72 sm:w-72 sm:blur-2xl" />
 
           <div className="relative z-10 max-w-md">
             <span className="inline-block rounded-full border border-[#e0c69a]/40 bg-black/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f3e6cc] backdrop-blur">
@@ -167,7 +167,31 @@ export default function LookbookSection() {
             </p>
           </div>
 
-          {/* Clickable Hotspots */}
+          {/* Mobile Hotspot Strip (never overlaps text) */}
+          <div className="relative z-10 mt-6 flex flex-wrap gap-2 sm:hidden">
+            {look.hotspots.map((spot, idx) => {
+              const selected = spot.id === activeSpot.id;
+              return (
+                <button
+                  key={`m-${spot.id}`}
+                  type="button"
+                  onClick={() => setActiveSpotId(spot.id)}
+                  className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+                    selected
+                      ? "bg-white text-[#171717] shadow-lg"
+                      : "bg-black/40 text-white ring-1 ring-white/40 backdrop-blur"
+                  }`}
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#c6a77a] text-[10px] font-bold text-[#171717]">
+                    {idx + 1}
+                  </span>
+                  {spot.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop/Tablet Clickable Hotspots */}
           {look.hotspots.map((spot, idx) => {
             const selected = spot.id === activeSpot.id;
             return (
@@ -177,7 +201,7 @@ export default function LookbookSection() {
                 onClick={() => setActiveSpotId(spot.id)}
                 style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
                 aria-label={`Inspect ${spot.label}`}
-                className={`absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-all ${
+                className={`absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-all sm:flex ${
                   selected
                     ? "scale-105 bg-white text-[#171717] shadow-xl ring-4 ring-[#e0c69a]/50"
                     : "bg-black/45 text-white ring-2 ring-white/50 backdrop-blur hover:scale-105 hover:bg-white hover:text-[#171717]"
@@ -186,12 +210,12 @@ export default function LookbookSection() {
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#c6a77a] text-[10px] font-bold text-[#171717]">
                   {idx + 1}
                 </span>
-                <span className="hidden sm:inline">{spot.label}</span>
+                <span>{spot.label}</span>
               </button>
             );
           })}
 
-          <div className="absolute bottom-6 left-8 z-10 hidden items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-white/65 sm:flex">
+          <div className="relative z-10 mt-4 hidden items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-white/65 sm:flex">
             Tap numbered pins to explore pieces
           </div>
         </div>
