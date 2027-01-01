@@ -12,6 +12,7 @@ public record ReviewResponse(
         String title,
         String comment,
         String imageUrl,
+        String fitFeedback,
         boolean verifiedPurchase,
         ReviewStatus status,
         OffsetDateTime createdAt,

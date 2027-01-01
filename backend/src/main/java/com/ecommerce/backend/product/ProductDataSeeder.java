@@ -1,12 +1,18 @@
 package com.ecommerce.backend.product;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.util.List;
 
 @Component
+@ConditionalOnProperty(
+        name = "app.seed.sample-products",
+        havingValue = "true",
+        matchIfMissing = false
+)
 public class ProductDataSeeder implements CommandLineRunner {
 
     private final ProductRepository productRepository;

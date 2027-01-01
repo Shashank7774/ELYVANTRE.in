@@ -17,6 +17,7 @@ import {
   PackageCheck,
   PlusCircle,
   RotateCcw,
+  Settings,
   ShieldCheck,
   ShoppingBag,
   Star,
@@ -65,6 +66,7 @@ const NAV_GROUPS = [
       },
       { name: "Reviews", href: "/admin/reviews", icon: Star, exact: false },
       { name: "Inbox & Newsletter", href: "/admin/inbox", icon: Inbox, exact: false },
+      { name: "Settings", href: "/admin/settings", icon: Settings, exact: false },
     ],
   },
   {

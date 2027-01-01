@@ -21,7 +21,7 @@ const supportLinks = [
   { name: "Shipping & Delivery", href: "/shipping" },
   { name: "Returns & Refunds", href: "/returns" },
   { name: "FAQs", href: "/faq" },
-  { name: "Track Order", href: "/account/orders" },
+  { name: "Track Order", href: "/track-order" },
 ];
 
 const companyLinks = [

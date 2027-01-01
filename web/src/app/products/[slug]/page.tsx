@@ -8,6 +8,7 @@ import ProductActions from "@/features/products/ProductActions";
 import ProductDetailsAccordion from "@/features/products/ProductDetailsAccordion";
 import ProductGallery from "@/features/products/ProductGallery";
 import ReviewSection from "@/features/reviews/ReviewSection";
+import ProductQaSection from "@/features/products/ProductQaSection";
 import RelatedProducts from "@/features/products/RelatedProducts";
 import RecentlyViewed from "@/features/products/RecentlyViewed";
 
@@ -304,6 +305,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="mt-16 border-t border-border pt-14">
           <ReviewSection productId={product.id} />
         </div>
+
+        {/* PRODUCT Q&A */}
+        <ProductQaSection productId={product.id} />
 
         {/* RELATED PRODUCTS */}
         <RelatedProducts

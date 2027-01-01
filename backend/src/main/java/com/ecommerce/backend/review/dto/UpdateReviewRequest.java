@@ -4,5 +4,6 @@ public record UpdateReviewRequest(
         Integer rating,
         String title,
         String comment,
-        String imageUrl) {
+        String imageUrl,
+        String fitFeedback) {
 }

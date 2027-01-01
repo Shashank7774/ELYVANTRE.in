@@ -40,6 +40,9 @@ public class Review {
     @Column(name = "image_url", length = 500)
     private String imageUrl;
 
+    @Column(name = "fit_feedback", length = 20)
+    private String fitFeedback;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private ReviewStatus status = ReviewStatus.PENDING;
@@ -113,6 +116,14 @@ public class Review {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public String getFitFeedback() {
+        return fitFeedback;
+    }
+
+    public void setFitFeedback(String fitFeedback) {
+        this.fitFeedback = fitFeedback;
     }
 
     public ReviewStatus getStatus() {

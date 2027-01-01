@@ -96,11 +96,22 @@ public class ReviewService {
                 productId,
                 ReviewStatus.APPROVED);
 
+        Map<String, Long> fitDistribution = new LinkedHashMap<>();
+        for (String fitKey : new String[] { "RUNS_SMALL", "TRUE_TO_SIZE", "RUNS_LARGE" }) {
+            fitDistribution.put(
+                    fitKey,
+                    reviewRepository.countByProductAndStatusAndFitFeedback(
+                            productId,
+                            ReviewStatus.APPROVED,
+                            fitKey));
+        }
+
         return new ReviewSummaryResponse(
                 productId,
                 average == null ? 0.0 : average,
                 count,
-                distribution);
+                distribution,
+                fitDistribution);
     }
 
     // ==========================================
@@ -156,6 +167,7 @@ public class ReviewService {
                 cleanTitle(request.title()),
                 request.comment().trim());
         review.setImageUrl(cleanImageUrl(request.imageUrl()));
+        review.setFitFeedback(cleanFitFeedback(request.fitFeedback()));
 
         return toResponse(reviewRepository.save(review));
     }
@@ -188,6 +200,9 @@ public class ReviewService {
                 request.comment().trim());
         if (request.imageUrl() != null) {
             review.setImageUrl(cleanImageUrl(request.imageUrl()));
+        }
+        if (request.fitFeedback() != null) {
+            review.setFitFeedback(cleanFitFeedback(request.fitFeedback()));
         }
 
         refreshProductRating(review.getProduct());
@@ -362,6 +377,17 @@ public class ReviewService {
         return trimmed;
     }
 
+    private String cleanFitFeedback(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        String normalized = value.trim().toUpperCase();
+        return switch (normalized) {
+            case "RUNS_SMALL", "TRUE_TO_SIZE", "RUNS_LARGE" -> normalized;
+            default -> null;
+        };
+    }
+
     // ==========================================
     // UPDATE PRODUCT RATING
     // ==========================================
@@ -407,6 +433,7 @@ public class ReviewService {
                 review.getTitle(),
                 review.getComment(),
                 review.getImageUrl(),
+                review.getFitFeedback(),
                 review.isVerifiedPurchase(),
                 review.getStatus(),
                 review.getCreatedAt(),

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   BellRing,
   Download,
+  HelpCircle,
   Inbox,
   Loader2,
   Mail,
@@ -46,6 +47,18 @@ type StockAlert = {
   createdAt: string;
 };
 
+type ProductQuestion = {
+  id: number;
+  productId: number;
+  productName: string;
+  askerName: string;
+  askerEmail?: string | null;
+  question: string;
+  answer?: string | null;
+  published: boolean;
+  createdAt: string;
+};
+
 async function getCsrfHeaders(): Promise<Record<string, string>> {
   const res = await fetch(`${API_BASE_URL}/auth/csrf`, {
     method: "GET",
@@ -66,10 +79,12 @@ async function getCsrfHeaders(): Promise<Record<string, string>> {
 }
 
 export default function AdminInboxPage() {
-  const [tab, setTab] = useState<"messages" | "subscribers" | "alerts">("messages");
+  const [tab, setTab] = useState<"messages" | "subscribers" | "alerts" | "questions">("messages");
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [alerts, setAlerts] = useState<StockAlert[]>([]);
+  const [questions, setQuestions] = useState<ProductQuestion[]>([]);
+  const [answerDrafts, setAnswerDrafts] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -79,7 +94,7 @@ export default function AdminInboxPage() {
     try {
       setLoading(true);
       setError("");
-      const [msgRes, subRes, alertRes] = await Promise.all([
+      const [msgRes, subRes, alertRes, qaRes] = await Promise.all([
         fetch(`${API_BASE_URL}/admin/contact-messages`, {
           credentials: "include",
           cache: "no-store",
@@ -92,13 +107,22 @@ export default function AdminInboxPage() {
           credentials: "include",
           cache: "no-store",
         }),
+        fetch(`${API_BASE_URL}/admin/questions`, {
+          credentials: "include",
+          cache: "no-store",
+        }),
       ]);
-      if (!msgRes.ok || !subRes.ok || !alertRes.ok) {
+      if (!msgRes.ok || !subRes.ok || !alertRes.ok || !qaRes.ok) {
         throw new Error("Unable to load inbox data.");
       }
       setMessages(await msgRes.json());
       setSubscribers(await subRes.json());
       setAlerts(await alertRes.json());
+      const qaData = (await qaRes.json()) as ProductQuestion[];
+      setQuestions(qaData);
+      const drafts: Record<number, string> = {};
+      for (const q of qaData) drafts[q.id] = q.answer || "";
+      setAnswerDrafts(drafts);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load inbox.");
     } finally {
@@ -164,6 +188,52 @@ export default function AdminInboxPage() {
       });
       if (!res.ok) throw new Error("Unable to remove subscriber.");
       setSubscribers((prev) => prev.filter((s) => s.id !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Delete failed.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const answerQuestion = async (id: number) => {
+    const answerText = (answerDrafts[id] || "").trim();
+    if (!answerText) {
+      setError("Please write an answer before publishing.");
+      return;
+    }
+    try {
+      setBusyId(id);
+      setError("");
+      setNotice("");
+      const csrf = await getCsrfHeaders();
+      const res = await fetch(`${API_BASE_URL}/admin/questions/${id}/answer`, {
+        method: "PUT",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", ...csrf },
+        body: JSON.stringify({ answer: answerText, published: true }),
+      });
+      if (!res.ok) throw new Error("Unable to publish answer.");
+      const updated = (await res.json()) as ProductQuestion;
+      setQuestions((prev) => prev.map((q) => (q.id === id ? updated : q)));
+      setNotice("Answer saved & published on product page.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Publish failed.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const deleteQuestion = async (id: number) => {
+    try {
+      setBusyId(id);
+      const csrf = await getCsrfHeaders();
+      const res = await fetch(`${API_BASE_URL}/admin/questions/${id}`, {
+        method: "DELETE",
+        credentials: "include",
+        headers: csrf,
+      });
+      if (!res.ok) throw new Error("Unable to delete question.");
+      setQuestions((prev) => prev.filter((q) => q.id !== id));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Delete failed.");
     } finally {
@@ -263,6 +333,18 @@ export default function AdminInboxPage() {
               <BellRing size={14} />
               Stock Alerts ({alerts.length})
             </button>
+            <button
+              type="button"
+              onClick={() => setTab("questions")}
+              className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold transition ${
+                tab === "questions"
+                  ? "bg-[#171717] text-white"
+                  : "border border-border bg-white text-neutral-700"
+              }`}
+            >
+              <HelpCircle size={14} />
+              Product Q&amp;A ({questions.length})
+            </button>
           </div>
         </section>
 
@@ -355,6 +437,84 @@ export default function AdminInboxPage() {
                   <p className="mt-3 whitespace-pre-line text-sm leading-6 text-neutral-700">
                     {msg.message}
                   </p>
+                </article>
+              ))}
+            </div>
+          )
+        ) : tab === "questions" ? (
+          questions.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center text-sm text-muted">
+              No product questions yet.
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {questions.map((q) => (
+                <article
+                  key={q.id}
+                  className="rounded-2xl border border-[#e7e1d7] bg-white p-5 shadow-sm"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[#f4efe7] px-2.5 py-0.5 text-[10px] font-semibold text-[#6f5838]">
+                          {q.productName}
+                        </span>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                            q.published
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-amber-100 text-amber-800"
+                          }`}
+                        >
+                          {q.published ? "Published" : "Needs Answer"}
+                        </span>
+                      </div>
+                      <h2 className="mt-2 text-sm font-bold text-[#171717]">
+                        Q: {q.question}
+                      </h2>
+                      <p className="mt-0.5 text-xs text-muted">
+                        {q.askerName}
+                        {q.askerEmail ? ` • ${q.askerEmail}` : ""} •{" "}
+                        {new Date(q.createdAt).toLocaleDateString("en-IN")}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={busyId === q.id}
+                      onClick={() => void deleteQuestion(q.id)}
+                      className="rounded-lg p-2 text-muted hover:bg-red-50 hover:text-red-600"
+                      aria-label="Delete question"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                    <textarea
+                      rows={2}
+                      value={answerDrafts[q.id] || ""}
+                      onChange={(e) =>
+                        setAnswerDrafts((prev) => ({
+                          ...prev,
+                          [q.id]: e.target.value,
+                        }))
+                      }
+                      placeholder="Write your reply here..."
+                      className="flex-1 rounded-xl border border-border p-3 text-sm outline-none focus:border-[#9a8060]"
+                    />
+                    <button
+                      type="button"
+                      disabled={busyId === q.id}
+                      onClick={() => void answerQuestion(q.id)}
+                      className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 self-end rounded-full bg-[#171717] px-5 text-xs font-semibold text-white transition hover:bg-[#2c2a27] disabled:opacity-60"
+                    >
+                      {busyId === q.id ? (
+                        <Loader2 size={13} className="animate-spin" />
+                      ) : (
+                        <Send size={13} />
+                      )}
+                      Answer &amp; Publish
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>

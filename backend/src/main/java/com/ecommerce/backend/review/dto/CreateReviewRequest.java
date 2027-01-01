@@ -5,5 +5,6 @@ public record CreateReviewRequest(
         Integer rating,
         String title,
         String comment,
-        String imageUrl) {
+        String imageUrl,
+        String fitFeedback) {
 }

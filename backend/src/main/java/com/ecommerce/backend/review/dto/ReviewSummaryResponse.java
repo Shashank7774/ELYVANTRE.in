@@ -6,5 +6,6 @@ public record ReviewSummaryResponse(
         Long productId,
         double averageRating,
         long totalReviews,
-        Map<Integer, Long> ratingDistribution) {
+        Map<Integer, Long> ratingDistribution,
+        Map<String, Long> fitDistribution) {
 }

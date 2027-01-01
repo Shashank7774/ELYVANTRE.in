@@ -37,6 +37,11 @@ public interface OrderRepository
             String orderNumber
     );
 
+    Optional<Order> findByOrderNumberIgnoreCaseAndEmailIgnoreCase(
+            String orderNumber,
+            String email
+    );
+
     // ==========================================
     // Find Order For Specific User
     // ==========================================

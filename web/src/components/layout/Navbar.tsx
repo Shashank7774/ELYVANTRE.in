@@ -59,6 +59,17 @@ const ALL_SUBCATEGORY_SHORTCUTS = (Object.keys(COLLECTIONS) as CollectionKey[]).
   }
 );
 
+const TRENDING_SEARCHES = [
+  "Shirts",
+  "Kurtis",
+  "Jeans",
+  "Dresses",
+  "Polo",
+  "Rompers",
+];
+
+const RECENT_SEARCH_KEY = "elyvantre_recent_searches";
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -76,6 +87,45 @@ export default function Navbar() {
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [searchLoading, setSearchLoading] = useState(false);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(RECENT_SEARCH_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setRecentSearches(parsed.slice(0, 5));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const saveRecentSearch = (term: string) => {
+    const cleaned = term.trim();
+    if (cleaned.length < 2) return;
+    setRecentSearches((prev) => {
+      const next = [
+        cleaned,
+        ...prev.filter((item) => item.toLowerCase() !== cleaned.toLowerCase()),
+      ].slice(0, 5);
+      try {
+        window.localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const clearRecentSearches = () => {
+    setRecentSearches([]);
+    try {
+      window.localStorage.removeItem(RECENT_SEARCH_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
@@ -199,6 +249,7 @@ export default function Navbar() {
   const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = searchQuery.trim();
+    if (trimmed) saveRecentSearch(trimmed);
     closeMenus();
     router.push(trimmed ? `/shop?search=${encodeURIComponent(trimmed)}` : "/shop");
   };
@@ -431,6 +482,61 @@ export default function Navbar() {
               <LoaderCircle size={14} className="shrink-0 animate-spin text-muted" />
             )}
           </form>
+
+          {suggestionsOpen && searchQuery.trim().length < 2 && (
+            <div className="animate-dropdown-in absolute right-0 top-full z-50 mt-2 w-80 overflow-hidden rounded-2xl border border-[#e8e2d8] bg-white p-4 shadow-2xl shadow-black/10 xl:w-96">
+              {recentSearches.length > 0 && (
+                <div className="mb-4">
+                  <div className="mb-2 flex items-center justify-between">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+                      Recent Searches
+                    </p>
+                    <button
+                      type="button"
+                      onClick={clearRecentSearches}
+                      className="text-[10px] font-semibold text-[#9a8060] hover:underline"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {recentSearches.map((term) => (
+                      <Link
+                        key={term}
+                        href={`/shop?search=${encodeURIComponent(term)}`}
+                        onClick={() => {
+                          saveRecentSearch(term);
+                          closeMenus();
+                        }}
+                        className="rounded-full border border-[#e7e1d7] bg-[#faf9f7] px-3 py-1 text-xs font-medium text-[#201e1b] transition hover:border-[#9a8060]"
+                      >
+                        {term}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+                Trending Now
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {TRENDING_SEARCHES.map((term) => (
+                  <Link
+                    key={term}
+                    href={`/shop?search=${encodeURIComponent(term)}`}
+                    onClick={() => {
+                      saveRecentSearch(term);
+                      closeMenus();
+                    }}
+                    className="rounded-full border border-[#dfd8cc] bg-white px-3 py-1 text-xs font-semibold text-[#171717] transition hover:border-black hover:bg-[#171717] hover:text-white"
+                  >
+                    {term}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {suggestionsOpen && searchQuery.trim().length >= 2 && (
             <div className="animate-dropdown-in absolute right-0 top-full z-50 mt-2 w-80 overflow-hidden rounded-2xl border border-[#e8e2d8] bg-white p-2 shadow-2xl shadow-black/10 xl:w-96">

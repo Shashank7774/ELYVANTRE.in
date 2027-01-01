@@ -25,6 +25,7 @@ type Review = {
   title: string | null;
   comment: string;
   imageUrl?: string | null;
+  fitFeedback?: "RUNS_SMALL" | "TRUE_TO_SIZE" | "RUNS_LARGE" | null;
   verifiedPurchase: boolean;
   status: string;
   createdAt: string;
@@ -35,6 +36,7 @@ type ReviewSummary = {
   averageRating: number;
   totalReviews: number;
   ratingDistribution: Record<string, number>;
+  fitDistribution?: Record<string, number>;
 };
 
 type Props = {
@@ -49,6 +51,7 @@ export default function ReviewSection({ productId }: Props) {
   const [title, setTitle] = useState("");
   const [comment, setComment] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [fitFeedback, setFitFeedback] = useState<string>("");
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
@@ -239,6 +242,7 @@ export default function ReviewSection({ productId }: Props) {
             title: title.trim() || null,
             comment: comment.trim(),
             imageUrl: imageUrl.trim() || null,
+            fitFeedback: fitFeedback || null,
           }),
         }
       );
@@ -264,6 +268,7 @@ export default function ReviewSection({ productId }: Props) {
       setTitle("");
       setComment("");
       setImageUrl("");
+      setFitFeedback("");
 
       await loadReviews();
     } catch (err) {
@@ -357,6 +362,50 @@ export default function ReviewSection({ productId }: Props) {
           })}
         </div>
       </div>
+
+      {/* Customer Fit Meter */}
+      {(() => {
+        const small = summary?.fitDistribution?.RUNS_SMALL || 0;
+        const trueFit = summary?.fitDistribution?.TRUE_TO_SIZE || 0;
+        const large = summary?.fitDistribution?.RUNS_LARGE || 0;
+        const totalFit = small + trueFit + large;
+        if (totalFit === 0) return null;
+        return (
+          <div className="mt-6 rounded-3xl border border-[#e7e1d7] bg-[#faf8f4] p-5 sm:p-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6f5838]">
+                Customer Fit Feedback
+              </p>
+              <span className="text-xs text-muted">
+                Based on {totalFit} buyer{totalFit === 1 ? "" : "s"}
+              </span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                { label: "Runs Small", count: small },
+                { label: "True to Size", count: trueFit },
+                { label: "Runs Large", count: large },
+              ].map((item) => {
+                const pct = Math.round((item.count / totalFit) * 100);
+                return (
+                  <div key={item.label} className="space-y-1">
+                    <div className="flex justify-between text-xs font-medium">
+                      <span>{item.label}</span>
+                      <span className="text-muted">{pct}%</span>
+                    </div>
+                    <div className="h-2 overflow-hidden rounded-full bg-white">
+                      <div
+                        className="h-full rounded-full bg-[#9a8060]"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Write Review */}
       <div className="mt-10 rounded-3xl border border-border bg-white p-6 sm:p-8">
@@ -539,6 +588,38 @@ export default function ReviewSection({ productId }: Props) {
             />
           </div>
 
+          {/* Optional Fit Poll */}
+          <div>
+            <p className="mb-2.5 text-sm font-medium">
+              How did it fit? <span className="font-normal text-muted">(optional)</span>
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { key: "RUNS_SMALL", label: "Runs Small" },
+                { key: "TRUE_TO_SIZE", label: "True to Size" },
+                { key: "RUNS_LARGE", label: "Runs Large" },
+              ].map((option) => {
+                const active = fitFeedback === option.key;
+                return (
+                  <button
+                    key={option.key}
+                    type="button"
+                    onClick={() =>
+                      setFitFeedback((prev) => (prev === option.key ? "" : option.key))
+                    }
+                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                      active
+                        ? "border-[#171717] bg-[#171717] text-white"
+                        : "border-border bg-white text-foreground hover:border-[#9a8060]"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <button
             type="submit"
             disabled={submitting}
@@ -651,6 +732,16 @@ export default function ReviewSection({ productId }: Props) {
                     <span className="flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
                       <ShieldCheck size={14} />
                       Verified Purchase
+                    </span>
+                  )}
+                  {review.fitFeedback && (
+                    <span className="rounded-full bg-[#f4efe7] px-3 py-1 text-xs font-medium text-[#6f5838]">
+                      Fit:{" "}
+                      {review.fitFeedback === "RUNS_SMALL"
+                        ? "Runs Small"
+                        : review.fitFeedback === "RUNS_LARGE"
+                        ? "Runs Large"
+                        : "True to Size"}
                     </span>
                   )}
                 </div>

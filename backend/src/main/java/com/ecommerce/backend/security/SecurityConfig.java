@@ -177,7 +177,9 @@ public class SecurityConfig {
 
                 auth.requestMatchers(
                         HttpMethod.GET,
-                        "/api/banners/**"
+                        "/api/banners/**",
+                        "/api/settings",
+                        "/api/questions/product/**"
                 ).permitAll();
 
                 auth.requestMatchers(
@@ -203,7 +205,9 @@ public class SecurityConfig {
                         HttpMethod.POST,
                         "/api/stock-alerts",
                         "/api/newsletter/subscribe",
-                        "/api/contact"
+                        "/api/contact",
+                        "/api/orders/track",
+                        "/api/questions"
                 ).permitAll();
 
                 // --------------------------------------

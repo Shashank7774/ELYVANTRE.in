@@ -53,4 +53,16 @@ public interface ReviewRepository
             @Param("productId") Long productId,
             @Param("status") ReviewStatus status,
             @Param("rating") Integer rating);
+
+    @Query("""
+            SELECT COUNT(r)
+            FROM Review r
+            WHERE r.product.id = :productId
+              AND r.status = :status
+              AND r.fitFeedback = :fitFeedback
+            """)
+    long countByProductAndStatusAndFitFeedback(
+            @Param("productId") Long productId,
+            @Param("status") ReviewStatus status,
+            @Param("fitFeedback") String fitFeedback);
 }
