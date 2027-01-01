@@ -90,16 +90,16 @@ function AccountContent() {
   const isAdmin = user.role === "ADMIN";
 
   return (
-    <main className="min-h-[calc(100vh-5rem)] bg-background px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
-      <div className="mx-auto max-w-6xl space-y-8">
+    <main className="min-h-[calc(100vh-5rem)] bg-background px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-14">
+      <div className="mx-auto max-w-6xl space-y-5 sm:space-y-8">
         {/* Glossy Luxury Charcoal Hero */}
-        <section className="banner-sheen animate-fade-up relative overflow-hidden rounded-[2rem] bg-[#171717] px-6 py-10 text-white shadow-2xl shadow-black/15 sm:px-10 sm:py-12">
+        <section className="banner-sheen animate-fade-up relative overflow-hidden rounded-2xl bg-[#171717] px-5 py-7 text-white shadow-xl shadow-black/15 sm:rounded-[2rem] sm:px-10 sm:py-12 sm:shadow-2xl">
           <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-[#c6a77a]/25" />
           <div className="pointer-events-none absolute -bottom-24 left-12 h-56 w-56 rounded-full bg-[#c6a77a]/10 blur-3xl" />
 
-          <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#c6a77a]/50 bg-gradient-to-br from-[#c6a77a] to-[#8c6b3f] text-xl font-bold text-[#171717] shadow-lg sm:h-20 sm:w-20 sm:text-2xl">
+          <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <div className="flex items-center gap-3.5 sm:gap-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#c6a77a]/50 bg-gradient-to-br from-[#c6a77a] to-[#8c6b3f] text-base font-bold text-[#171717] shadow-lg sm:h-20 sm:w-20 sm:text-2xl">
                 {initials}
               </div>
 
@@ -115,7 +115,7 @@ function AccountContent() {
                   <span className="text-[#e0c69a]">My Account</span>
                 </nav>
 
-                <h1 className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+                <h1 className="text-2xl font-semibold tracking-[-0.04em] sm:text-4xl">
                   Welcome back,{" "}
                   <span className="text-gold-shimmer-dark font-serif font-normal italic">
                     {user.firstName}.

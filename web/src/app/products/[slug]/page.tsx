@@ -157,7 +157,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-background px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
+    <main className="min-h-screen bg-background px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -166,7 +166,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         {/* Dynamic Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-8 flex flex-wrap items-center gap-1.5 text-xs font-medium text-muted"
+          className="mb-4 flex flex-wrap items-center gap-1 text-[11px] font-medium text-muted sm:mb-8 sm:gap-1.5 sm:text-xs"
         >
           <Link href="/" className="transition hover:text-black">
             Home
@@ -205,7 +205,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </nav>
 
         {/* Main 2-Column Product Layout */}
-        <div className="animate-fade-up grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="animate-fade-up grid gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-16">
           {/* PRODUCT GALLERY */}
           <ProductGallery
             productName={product.name}
@@ -225,11 +225,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.brand}
             </p>
 
-            <h1 className="text-3xl font-semibold tracking-[-0.04em] text-[#201e1b] sm:text-5xl">
+            <h1 className="text-2xl font-semibold leading-tight tracking-[-0.035em] text-[#201e1b] sm:text-5xl sm:tracking-[-0.04em]">
               {product.name}
             </h1>
 
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-3 flex items-center gap-3 sm:mt-4">
               {product.reviews > 0 ? (
                 <>
                   <div className="flex items-center gap-1">
@@ -247,8 +247,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <span className="text-3xl font-semibold text-[#171717]">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+              <span className="text-2xl font-semibold text-[#171717] sm:text-3xl">
                 ₹{product.price.toLocaleString("en-IN")}
               </span>
 

@@ -61,20 +61,20 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#171717] text-white">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
         {/* Newsletter */}
-        <div className="border-b border-white/10 py-14 lg:py-16">
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+        <div className="border-b border-white/10 py-9 sm:py-14 lg:py-16">
+          <div className="grid gap-5 sm:gap-8 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:mb-3 sm:text-xs">
                 Stay in the loop
               </p>
 
-              <h2 className="max-w-lg text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+              <h2 className="max-w-lg text-2xl font-semibold tracking-[-0.04em] sm:text-4xl">
                 Discover your next favourite style.
               </h2>
 
-              <p className="mt-3 max-w-md text-sm leading-6 text-white/50">
+              <p className="mt-2 max-w-md text-xs leading-5 text-white/50 sm:mt-3 sm:text-sm sm:leading-6">
                 Be the first to explore new collections, latest arrivals and
                 exclusive offers from ELYVANTRE.
               </p>
@@ -117,9 +117,9 @@ export default function Footer() {
         </div>
 
         {/* Main Footer */}
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-5 lg:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:py-14 lg:grid-cols-5 lg:gap-12 lg:py-16">
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 lg:col-span-2">
             <BrandLogo light />
 
             <p className="mt-5 max-w-sm text-sm leading-6 text-white/50">

@@ -86,10 +86,10 @@ export default function CollectionSubcategoryGrid({
   return (
     <section
       aria-label={`${collection.label} Subcategories`}
-      className="mt-8"
+      className="mt-5 sm:mt-8"
     >
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">
+      <div className="mb-3 flex items-center justify-between sm:mb-4">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted sm:text-sm sm:tracking-[0.18em]">
           Shop by subcategory
         </h2>
         {selectedSubcategory && (
@@ -103,12 +103,12 @@ export default function CollectionSubcategoryGrid({
         )}
       </div>
 
-      <div className="flex gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-4 lg:overflow-visible xl:grid-cols-6">
+      <div className="flex gap-2 overflow-x-auto pb-2 sm:gap-3 lg:grid lg:grid-cols-4 lg:overflow-visible xl:grid-cols-6">
         {/* All items in this collection */}
         <button
           type="button"
           onClick={() => onSelect("")}
-          className={`group flex min-w-[140px] shrink-0 flex-col items-start justify-between rounded-2xl border p-4 text-left transition lg:min-w-0 ${
+          className={`group flex min-w-[106px] shrink-0 flex-col items-start justify-between rounded-xl border p-3 text-left transition sm:min-w-[140px] sm:rounded-2xl sm:p-4 lg:min-w-0 ${
             isAllSelected
               ? "border-black bg-black text-white shadow-sm"
               : "border-border bg-white text-foreground hover:border-black/40 hover:bg-secondary/60"
@@ -116,20 +116,20 @@ export default function CollectionSubcategoryGrid({
           aria-pressed={isAllSelected}
         >
           <span
-            className={`mb-3 flex h-9 w-9 items-center justify-center rounded-full ${
+            className={`mb-2 flex h-7 w-7 items-center justify-center rounded-full sm:mb-3 sm:h-9 sm:w-9 ${
               isAllSelected
                 ? "bg-white/15 text-white"
                 : "bg-secondary text-foreground"
             }`}
           >
-            <LayoutGrid size={17} strokeWidth={1.7} />
+            <LayoutGrid className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px]" strokeWidth={1.7} />
           </span>
           <div>
-            <p className="text-sm font-semibold leading-tight">
+            <p className="text-xs font-semibold leading-tight sm:text-sm">
               {collection.allLabel}
             </p>
             <p
-              className={`mt-1 text-[11px] ${
+              className={`mt-0.5 text-[10px] sm:mt-1 sm:text-[11px] ${
                 isAllSelected ? "text-white/70" : "text-muted"
               }`}
             >
@@ -149,7 +149,7 @@ export default function CollectionSubcategoryGrid({
               type="button"
               onClick={() => onSelect(isActive ? "" : item.name)}
               title={item.description}
-              className={`group flex min-w-[140px] shrink-0 flex-col items-start justify-between rounded-2xl border p-4 text-left transition lg:min-w-0 ${
+              className={`group flex min-w-[106px] shrink-0 flex-col items-start justify-between rounded-xl border p-3 text-left transition sm:min-w-[140px] sm:rounded-2xl sm:p-4 lg:min-w-0 ${
                 isActive
                   ? "border-black bg-black text-white shadow-sm"
                   : "border-border bg-white text-foreground hover:border-black/40 hover:bg-secondary/60"
@@ -157,18 +157,18 @@ export default function CollectionSubcategoryGrid({
               aria-pressed={isActive}
             >
               <span
-                className={`mb-3 flex h-9 w-9 items-center justify-center rounded-full ${
+                className={`mb-2 flex h-7 w-7 items-center justify-center rounded-full sm:mb-3 sm:h-9 sm:w-9 ${
                   isActive
                     ? "bg-white/15 text-white"
                     : "bg-secondary text-foreground"
                 }`}
               >
-                <Icon size={17} strokeWidth={1.7} />
+                <Icon className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px]" strokeWidth={1.7} />
               </span>
               <div>
-                <p className="text-sm font-semibold leading-tight">{item.name}</p>
+                <p className="text-xs font-semibold leading-tight sm:text-sm">{item.name}</p>
                 <p
-                  className={`mt-1 text-[11px] ${
+                  className={`mt-0.5 text-[10px] sm:mt-1 sm:text-[11px] ${
                     isActive ? "text-white/70" : "text-muted"
                   }`}
                 >

@@ -57,9 +57,9 @@ export default function WishlistPage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-[70vh] bg-background px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
-        <div className="mx-auto max-w-7xl space-y-8">
-          <div className="skeleton-shimmer h-44 w-full rounded-[2rem]" />
+      <main className="min-h-[70vh] bg-background px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-14">
+        <div className="mx-auto max-w-7xl space-y-5 sm:space-y-8">
+          <div className="skeleton-shimmer h-32 w-full rounded-2xl sm:h-44 sm:rounded-[2rem]" />
           <ProductGridSkeleton count={4} />
         </div>
       </main>
@@ -67,18 +67,18 @@ export default function WishlistPage() {
   }
 
   return (
-    <main className="min-h-[75vh] bg-background px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
-      <div className="mx-auto max-w-7xl space-y-8">
+    <main className="min-h-[75vh] bg-background px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-14">
+      <div className="mx-auto max-w-7xl space-y-5 sm:space-y-8">
         {/* Glossy Editorial Hero */}
-        <section className="banner-sheen animate-fade-up relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#eadbd6] via-[#e2cfc9] to-[#cbb1a8] px-6 py-10 shadow-sm sm:px-10 sm:py-12 lg:px-14">
-          <div className="pointer-events-none absolute -right-14 -top-14 h-64 w-64 rounded-full border border-white/35" />
-          <div className="pointer-events-none absolute -right-4 top-20 h-44 w-44 rounded-full border-[22px] border-white/15" />
+        <section className="banner-sheen animate-fade-up relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#eadbd6] via-[#e2cfc9] to-[#cbb1a8] px-5 py-6 shadow-sm sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-14">
+          <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full border border-white/35 sm:h-64 sm:w-64" />
+          <div className="pointer-events-none absolute -right-4 top-16 h-28 w-28 rounded-full border-[14px] border-white/15 sm:top-20 sm:h-44 sm:w-44 sm:border-[22px]" />
 
-          <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-6">
             <div className="max-w-2xl">
               <nav
                 aria-label="Breadcrumb"
-                className="mb-5 flex items-center gap-1.5 text-xs font-medium text-black/60"
+                className="mb-3 flex items-center gap-1.5 text-[11px] font-medium text-black/60 sm:mb-5 sm:text-xs"
               >
                 <Link href="/" className="transition hover:text-black">
                   Home
@@ -92,14 +92,14 @@ export default function WishlistPage() {
                 Your Saved Edit
               </p>
 
-              <h1 className="text-4xl font-semibold tracking-[-0.05em] text-[#201e1b] sm:text-5xl">
+              <h1 className="text-[1.9rem] font-semibold tracking-[-0.045em] text-[#201e1b] sm:text-5xl sm:tracking-[-0.05em]">
                 My{" "}
                 <span className="text-gold-shimmer font-serif font-normal italic">
                   Wishlist.
                 </span>
               </h1>
 
-              <p className="mt-3 max-w-lg text-sm leading-6 text-black/70 sm:text-base">
+              <p className="mt-2 max-w-lg text-xs leading-5 text-black/70 sm:mt-3 sm:text-base sm:leading-6">
                 Keep the styles you love in one curated place and move them to
                 your bag whenever you’re ready.
               </p>

@@ -170,58 +170,58 @@ export default function ProductCard({ product }: ProductCardProps) {
             disabled={wishlistLoading}
             aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             aria-pressed={isWishlisted}
-            className={`absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 shadow-md backdrop-blur transition-all duration-200 hover:scale-110 sm:h-10 sm:w-10 ${
+            className={`absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-md backdrop-blur transition-all duration-200 hover:scale-110 sm:right-3 sm:top-3 sm:h-10 sm:w-10 ${
               isWishlisted ? "text-red-500" : "text-neutral-700 hover:text-red-500"
             } ${wishlistLoading ? "opacity-60" : ""} ${heartPop ? "animate-heart-pop" : ""}`}
           >
-            <Heart size={18} className={isWishlisted ? "fill-red-500" : ""} />
+            <Heart className={`h-4 w-4 sm:h-[18px] sm:w-[18px] ${isWishlisted ? "fill-red-500" : ""}`} />
           </button>
 
           {/* Mobile Quick View Trigger */}
           <button
             type="button"
             onClick={() => setQuickViewOpen(true)}
-            className="absolute bottom-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#171717] shadow-md backdrop-blur transition active:scale-95 sm:hidden"
+            className="absolute bottom-2 right-2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#171717] shadow-md backdrop-blur transition active:scale-95 sm:hidden"
             aria-label="Quick view product"
           >
-            <ShoppingBag size={15} />
+            <ShoppingBag size={14} />
           </button>
         </div>
 
-        <div className="pt-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9a8060]">
+        <div className="pt-2.5 sm:pt-3.5">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+            <p className="truncate text-[9px] font-semibold uppercase tracking-[0.14em] text-[#9a8060] sm:text-[10px] sm:tracking-[0.16em]">
               {product.brand}
             </p>
 
             {product.reviews > 0 ? (
-              <div className="flex shrink-0 items-center gap-1">
-                <Star size={12} className="fill-[#c6a77a] text-[#c6a77a]" />
-                <span className="text-[11px] font-semibold text-neutral-800">
+              <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                <Star size={11} className="fill-[#c6a77a] text-[#c6a77a]" />
+                <span className="text-[10px] font-semibold text-neutral-800 sm:text-[11px]">
                   {product.rating}
                 </span>
-                <span className="text-[10px] text-muted">({product.reviews})</span>
+                <span className="hidden text-[10px] text-muted sm:inline">({product.reviews})</span>
               </div>
             ) : (
-              <span className="shrink-0 rounded-full bg-[#f1efeb] px-2 py-0.5 text-[10px] font-semibold text-[#6f6252]">
+              <span className="shrink-0 rounded-full bg-[#f1efeb] px-1.5 py-0.5 text-[9px] font-semibold text-[#6f6252] sm:px-2 sm:text-[10px]">
                 New
               </span>
             )}
           </div>
 
           <Link href={`/products/${product.slug}`} className="mt-1 block">
-            <h3 className="line-clamp-1 text-sm font-medium text-[#201e1b] transition group-hover:text-[#9a8060] group-hover:underline group-hover:underline-offset-4">
+            <h3 className="line-clamp-1 text-[13px] font-medium text-[#201e1b] transition group-hover:text-[#9a8060] group-hover:underline group-hover:underline-offset-4 sm:text-sm">
               {product.name}
             </h3>
           </Link>
 
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-sm font-semibold text-[#171717]">
+          <div className="mt-1 flex items-baseline gap-1.5 sm:mt-2 sm:gap-2">
+            <span className="text-[13px] font-semibold text-[#171717] sm:text-sm">
               ₹{product.price.toLocaleString("en-IN")}
             </span>
 
             {product.originalPrice > product.price && (
-              <span className="text-xs text-muted line-through">
+              <span className="text-[11px] text-muted line-through sm:text-xs">
                 ₹{product.originalPrice.toLocaleString("en-IN")}
               </span>
             )}

@@ -37,52 +37,52 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute -left-36 top-16 h-80 w-80 rounded-full border border-[#c6a77a]/30" />
       <div className="pointer-events-none absolute -left-20 top-32 h-64 w-64 rounded-full border border-[#c6a77a]/25" />
 
-      <div className="relative z-10 mx-auto grid min-h-[540px] max-w-7xl items-center gap-8 px-4 py-10 sm:min-h-[640px] sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-6 lg:px-10 lg:py-16">
+      <div className="relative z-10 mx-auto grid min-h-0 max-w-7xl items-center gap-6 px-4 py-8 sm:min-h-[640px] sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-6 lg:px-10 lg:py-16">
         {/* Left Editorial Copy (Staggered Entrance) */}
-        <div className="relative z-10 max-w-2xl py-4 lg:py-10">
-          <div className="animate-fade-up mb-7 inline-flex items-center gap-2 rounded-full border border-[#b49a75]/35 bg-white/75 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6f604e] shadow-sm backdrop-blur">
-            <Sparkles size={13} className="text-[#b69362]" /> The new season edit
+        <div className="relative z-10 max-w-2xl py-2 lg:py-10">
+          <div className="animate-fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-[#b49a75]/35 bg-white/75 px-3.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6f604e] shadow-sm backdrop-blur sm:mb-7 sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.22em]">
+            <Sparkles size={12} className="text-[#b69362]" /> The new season edit
           </div>
 
-          <p className="animate-fade-up delay-75 mb-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#927b5d]">
+          <p className="animate-fade-up delay-75 mb-2.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#927b5d] sm:mb-4 sm:text-[11px] sm:tracking-[0.32em]">
             ELYVANTRE · STYLE, YOUR WAY
           </p>
 
-          <h1 className="animate-fade-up delay-150 max-w-xl text-[2.65rem] font-medium leading-[1.02] tracking-[-0.06em] text-[#1b1a18] sm:text-7xl sm:leading-[.98] sm:tracking-[-0.07em] lg:text-[5.5rem]">
+          <h1 className="animate-fade-up delay-150 max-w-xl text-[2.45rem] font-medium leading-[1.02] tracking-[-0.055em] text-[#1b1a18] sm:text-7xl sm:leading-[.98] sm:tracking-[-0.07em] lg:text-[5.5rem]">
             Made for your{" "}
             <span className="text-gold-shimmer font-serif font-normal italic tracking-[-0.02em]">
               everyday.
             </span>
           </h1>
 
-          <p className="animate-fade-up delay-225 mt-7 max-w-md text-sm leading-7 text-[#625d55] sm:text-base">
+          <p className="animate-fade-up delay-225 mt-4 max-w-md text-[13px] leading-6 text-[#625d55] sm:mt-7 sm:text-base sm:leading-7">
             Find the pieces that feel like you. Explore thoughtfully curated
             clothing for men, women, boys, girls, and little ones — all in one
             place.
           </p>
 
-          <div className="animate-fade-up delay-300 mt-9 flex flex-wrap items-center gap-3">
+          <div className="animate-fade-up delay-300 mt-6 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-3">
             <MagneticWrap>
               <Link
                 href="/mens-wear"
-                className="btn-gloss-auto group inline-flex items-center gap-4 rounded-full bg-[#1c1b19] px-7 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-xl shadow-black/15 transition duration-300 hover:-translate-y-0.5 hover:bg-[#39342d]"
+                className="btn-gloss-auto group inline-flex items-center gap-3 rounded-full bg-[#1c1b19] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-xl shadow-black/15 transition duration-300 hover:-translate-y-0.5 hover:bg-[#39342d] sm:gap-4 sm:px-7 sm:py-4 sm:text-xs"
               >
                 Shop new season
                 <ArrowRight
-                  size={16}
+                  size={15}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
               </Link>
             </MagneticWrap>
             <Link
               href="/shop"
-              className="btn-gloss inline-flex items-center gap-2 rounded-full border border-[#8c806f]/35 bg-white/60 px-6 py-4 text-xs font-semibold uppercase tracking-[0.1em] text-[#292722] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white"
+              className="btn-gloss inline-flex items-center gap-1.5 rounded-full border border-[#8c806f]/35 bg-white/60 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#292722] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white sm:gap-2 sm:px-6 sm:py-4 sm:text-xs"
             >
-              View collection <MoveUpRight size={15} />
+              View collection <MoveUpRight size={14} />
             </Link>
           </div>
 
-          <div className="animate-fade-up delay-300 mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#a99a86]/30 pt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#777064]">
+          <div className="animate-fade-up delay-300 mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#a99a86]/30 pt-4 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#777064] sm:mt-12 sm:gap-x-8 sm:gap-y-3 sm:pt-5 sm:text-[10px] sm:tracking-[0.16em]">
             <span>Free delivery over ₹999</span>
             <span>For every generation</span>
             <span>Easy returns</span>
@@ -92,12 +92,12 @@ export default function HeroSection() {
         {/* Right Editorial Fashion Frame with Subtle Desktop-Only Parallax */}
         <div
           ref={frameRef}
-          className="animate-fade-in delay-150 relative mx-auto flex min-h-[380px] w-full max-w-[560px] items-center justify-center sm:min-h-[530px] lg:min-h-[580px]"
+          className="animate-fade-in delay-150 relative mx-auto flex min-h-[300px] w-full max-w-[560px] items-center justify-center sm:min-h-[530px] lg:min-h-[580px]"
         >
-          <div className="absolute right-[8%] top-[7%] h-28 w-28 rounded-full bg-[#d8c7ad]/55 blur-xl sm:h-44 sm:w-44 sm:blur-2xl" />
-          <div className="absolute bottom-[7%] left-[4%] h-32 w-32 rounded-full bg-[#c6b9a7]/35 blur-2xl sm:h-40 sm:w-40 sm:blur-3xl" />
+          <div className="absolute right-[8%] top-[7%] h-24 w-24 rounded-full bg-[#d8c7ad]/50 blur-xl sm:h-44 sm:w-44 sm:blur-2xl" />
+          <div className="absolute bottom-[7%] left-[4%] h-28 w-28 rounded-full bg-[#c6b9a7]/30 blur-xl sm:h-40 sm:w-40 sm:blur-3xl" />
 
-          <div className="card-sheen group relative h-[350px] w-[min(86%,340px)] overflow-hidden rounded-t-[48%] rounded-b-[2rem] border-[6px] border-white/80 bg-[linear-gradient(150deg,#d9d0c3_0%,#b6a592_48%,#8f8174_100%)] shadow-[0_25px_60px_rgba(73,59,43,.2)] sm:h-[490px] sm:w-[375px] sm:border-[8px] sm:shadow-[0_35px_80px_rgba(73,59,43,.22)]">
+          <div className="card-sheen group relative h-[285px] w-[min(80%,290px)] overflow-hidden rounded-t-[48%] rounded-b-[1.75rem] border-[5px] border-white/80 bg-[linear-gradient(150deg,#d9d0c3_0%,#b6a592_48%,#8f8174_100%)] shadow-[0_20px_50px_rgba(73,59,43,.18)] sm:h-[490px] sm:w-[375px] sm:rounded-b-[2rem] sm:border-[8px] sm:shadow-[0_35px_80px_rgba(73,59,43,.22)]">
             <img
               src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
               alt="ELYVANTRE everyday clothing collection"

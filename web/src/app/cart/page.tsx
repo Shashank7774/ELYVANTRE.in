@@ -109,10 +109,10 @@ export default function CartPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-12 lg:px-10 lg:py-16">
 
         {/* Header */}
-        <div className="mb-10">
+        <div className="mb-6 sm:mb-10">
           <Link
             href="/shop"
             className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-foreground"

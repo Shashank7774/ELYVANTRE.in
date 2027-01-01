@@ -117,14 +117,14 @@ export default function LookbookSection() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <div className="mb-5 flex flex-col justify-between gap-3 sm:mb-8 sm:flex-row sm:items-end sm:gap-4">
         <div>
-          <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9a8060]">
-            <Sparkles size={13} />
+          <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9a8060] sm:text-[11px]">
+            <Sparkles size={12} />
             Shop The Look
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-normal italic tracking-tight text-[#171717] sm:text-4xl">
+          <h2 className="mt-1.5 font-serif text-[1.8rem] font-normal italic leading-tight tracking-tight text-[#171717] sm:mt-2 sm:text-4xl">
             Curated Editorial Silhouettes
           </h2>
         </div>
@@ -135,7 +135,7 @@ export default function LookbookSection() {
               key={item.id}
               type="button"
               onClick={() => handleSelectLook(idx)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition ${
+              className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:py-2 sm:text-xs ${
                 activeLookIdx === idx
                   ? "bg-[#171717] text-white"
                   : "border border-border bg-white text-neutral-700 hover:border-black"
@@ -147,10 +147,10 @@ export default function LookbookSection() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-12">
         {/* Interactive Hotspot Canvas */}
         <div
-          className={`banner-sheen relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br ${look.gradient} p-6 text-white shadow-2xl shadow-black/15 sm:p-8 lg:col-span-8 lg:min-h-[460px]`}
+          className={`banner-sheen relative flex min-h-0 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${look.gradient} p-5 text-white shadow-xl shadow-black/12 sm:min-h-[380px] sm:rounded-[2rem] sm:p-8 sm:shadow-2xl lg:col-span-8 lg:min-h-[460px]`}
         >
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/15" />
           <div className="pointer-events-none absolute -bottom-24 -left-16 h-60 w-60 rounded-full bg-white/5 blur-xl sm:h-72 sm:w-72 sm:blur-2xl" />
@@ -159,10 +159,10 @@ export default function LookbookSection() {
             <span className="inline-block rounded-full border border-[#e0c69a]/40 bg-black/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f3e6cc] backdrop-blur">
               {look.season}
             </span>
-            <h3 className="mt-4 font-serif text-3xl italic sm:text-4xl">
+            <h3 className="mt-3 font-serif text-2xl italic sm:mt-4 sm:text-4xl">
               {look.title}
             </h3>
-            <p className="mt-2.5 text-sm leading-6 text-white/80">
+            <p className="mt-1.5 text-xs leading-5 text-white/80 sm:mt-2.5 sm:text-sm sm:leading-6">
               {look.description}
             </p>
           </div>
@@ -221,20 +221,20 @@ export default function LookbookSection() {
         </div>
 
         {/* Selected Hotspot Detail Card */}
-        <div className="flex flex-col justify-between rounded-[2rem] border border-[#e7e1d7] bg-white p-6 shadow-sm sm:p-8 lg:col-span-4">
+        <div className="flex flex-col justify-between rounded-2xl border border-[#e7e1d7] bg-white p-5 shadow-sm sm:rounded-[2rem] sm:p-8 lg:col-span-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9a8060]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9a8060] sm:text-[11px]">
               Featured Piece
             </p>
-            <h4 className="mt-3 font-serif text-3xl italic text-[#171717]">
+            <h4 className="mt-2 font-serif text-2xl italic text-[#171717] sm:mt-3 sm:text-3xl">
               {activeSpot.label}
             </h4>
-            <p className="mt-2 text-sm text-muted">{activeSpot.subtitle}</p>
-            <p className="mt-4 text-lg font-semibold text-[#171717]">
+            <p className="mt-1 text-xs text-muted sm:mt-2 sm:text-sm">{activeSpot.subtitle}</p>
+            <p className="mt-2.5 text-base font-semibold text-[#171717] sm:mt-4 sm:text-lg">
               {activeSpot.priceHint}
             </p>
 
-            <div className="mt-6 space-y-2 border-t border-border pt-5">
+            <div className="mt-4 space-y-1.5 border-t border-border pt-4 sm:mt-6 sm:space-y-2 sm:pt-5">
               {look.hotspots.map((spot, idx) => (
                 <button
                   key={spot.id}
