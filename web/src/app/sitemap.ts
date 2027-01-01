@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
 
+export const revalidate = 3600;
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000";
-const API_BASE_URL = `${
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"
-}/api`;
+const API_BASE_URL = `${(
+  process.env.BACKEND_API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8081"
+).replace(/\/$/, "")}/api`;
 
 const STATIC_ROUTES = [
   "",
@@ -31,12 +35,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}${route}`,
     lastModified: now,
     changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1 : route.includes("wear") || route === "/shop" ? 0.9 : 0.6,
+    priority:
+      route === "" ? 1 : route.includes("wear") || route === "/shop" ? 0.9 : 0.6,
   }));
 
   try {
     const res = await fetch(`${API_BASE_URL}/products/page?page=0&size=200`, {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
     });
     if (res.ok) {
       const data = (await res.json()) as {
@@ -54,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
   } catch {
-    // Gracefully skip dynamic product URLs if backend is offline at build time.
+    // Gracefully skip dynamic product URLs if backend is sleeping or slow during build.
   }
 
   return entries;
