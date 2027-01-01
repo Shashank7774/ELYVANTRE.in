@@ -43,6 +43,10 @@ export type ProductFiltersProps = {
   initialCategory?: string;
   initialProductSize?: string;
   initialColor?: string;
+  initialBrand?: string;
+  initialFit?: string;
+  initialMinDiscount?: string;
+  initialMinRating?: string;
   initialMaxPrice?: string;
   initialSort?: CatalogSortOption;
   initialPage?: number;
@@ -59,6 +63,21 @@ const DEPARTMENT_TABS: { label: string; gender: string }[] = [
 ];
 
 const FALLBACK_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
+
+const DISCOUNT_PRESETS = [
+  { label: "Any Discount", value: "" },
+  { label: "10% & above", value: "10" },
+  { label: "20% & above", value: "20" },
+  { label: "30% & above", value: "30" },
+  { label: "40% & above", value: "40" },
+  { label: "50% & above", value: "50" },
+];
+
+const RATING_PRESETS = [
+  { label: "Any Rating", value: "" },
+  { label: "4★ & above", value: "4" },
+  { label: "3★ & above", value: "3" },
+];
 
 function mapSortToApi(sort: CatalogSortOption): string | undefined {
   switch (sort) {
@@ -86,6 +105,10 @@ export default function ProductFilters({
   initialCategory = "",
   initialProductSize = "",
   initialColor = "",
+  initialBrand = "",
+  initialFit = "",
+  initialMinDiscount = "",
+  initialMinRating = "",
   initialMaxPrice = "",
   initialSort = "featured",
   initialPage = 0,
@@ -107,6 +130,10 @@ export default function ProductFilters({
   );
   const [productSize, setProductSize] = useState(initialProductSize);
   const [color, setColor] = useState(initialColor);
+  const [brand, setBrand] = useState(initialBrand);
+  const [fit, setFit] = useState(initialFit);
+  const [minDiscount, setMinDiscount] = useState(initialMinDiscount);
+  const [minRating, setMinRating] = useState(initialMinRating);
   const [maxPrice, setMaxPrice] = useState(initialMaxPrice);
   const [sort, setSort] = useState<CatalogSortOption>(initialSort);
   const [page, setPage] = useState(initialPage);
@@ -189,6 +216,10 @@ export default function ProductFilters({
     if (category) params.set("category", category);
     if (productSize) params.set("productSize", productSize);
     if (color) params.set("color", color);
+    if (brand) params.set("brand", brand);
+    if (fit) params.set("fit", fit);
+    if (minDiscount) params.set("minDiscount", minDiscount);
+    if (minRating) params.set("minRating", minRating);
     if (maxPrice) params.set("maxPrice", maxPrice);
     if (sort !== "featured") params.set("sort", sort);
     if (page > 0) params.set("page", String(page));
@@ -209,6 +240,10 @@ export default function ProductFilters({
           category: category || undefined,
           productSize: productSize || undefined,
           color: color || undefined,
+          brand: brand || undefined,
+          fit: fit || undefined,
+          minDiscount: minDiscount ? Number(minDiscount) : undefined,
+          minRating: minRating ? Number(minRating) : undefined,
           maxPrice: maxPrice ? Number(maxPrice) : undefined,
           sort: mapSortToApi(sort),
           page,
@@ -239,6 +274,10 @@ export default function ProductFilters({
     category,
     productSize,
     color,
+    brand,
+    fit,
+    minDiscount,
+    minRating,
     maxPrice,
     sort,
     page,
@@ -281,6 +320,10 @@ export default function ProductFilters({
     setCategory("");
     setProductSize("");
     setColor("");
+    setBrand("");
+    setFit("");
+    setMinDiscount("");
+    setMinRating("");
     setMaxPrice("");
     setSort("featured");
     setPage(0);
@@ -330,6 +373,46 @@ export default function ProductFilters({
           key: "color",
           label: `Color: ${color}`,
           onRemove: () => handleColorToggle(color),
+        }
+      : null,
+    brand
+      ? {
+          key: "brand",
+          label: `Brand: ${brand}`,
+          onRemove: () => {
+            setBrand("");
+            setPage(0);
+          },
+        }
+      : null,
+    fit
+      ? {
+          key: "fit",
+          label: `Fit: ${fit}`,
+          onRemove: () => {
+            setFit("");
+            setPage(0);
+          },
+        }
+      : null,
+    minDiscount
+      ? {
+          key: "minDiscount",
+          label: `${minDiscount}%+ Off`,
+          onRemove: () => {
+            setMinDiscount("");
+            setPage(0);
+          },
+        }
+      : null,
+    minRating
+      ? {
+          key: "minRating",
+          label: `${minRating}★ & up`,
+          onRemove: () => {
+            setMinRating("");
+            setPage(0);
+          },
         }
       : null,
     maxPrice
@@ -572,6 +655,95 @@ export default function ProductFilters({
           {renderColorSwatches()}
         </div>
 
+        {/* Advanced Filters: Brand, Fit, Discount, Rating */}
+        <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label htmlFor="catalog-brand" className="mb-1.5 block text-xs font-semibold">
+              Brand
+            </label>
+            <select
+              id="catalog-brand"
+              value={brand}
+              onChange={(event) => {
+                setBrand(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              <option value="">All Brands</option>
+              {(facets.brands || []).map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="catalog-fit" className="mb-1.5 block text-xs font-semibold">
+              Fit
+            </label>
+            <select
+              id="catalog-fit"
+              value={fit}
+              onChange={(event) => {
+                setFit(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              <option value="">All Fits</option>
+              {(facets.fits || []).map((f) => (
+                <option key={f} value={f}>
+                  {f}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="catalog-discount" className="mb-1.5 block text-xs font-semibold">
+              Discount
+            </label>
+            <select
+              id="catalog-discount"
+              value={minDiscount}
+              onChange={(event) => {
+                setMinDiscount(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              {DISCOUNT_PRESETS.map((d) => (
+                <option key={d.label} value={d.value}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="catalog-rating" className="mb-1.5 block text-xs font-semibold">
+              Customer Rating
+            </label>
+            <select
+              id="catalog-rating"
+              value={minRating}
+              onChange={(event) => {
+                setMinRating(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              {RATING_PRESETS.map((r) => (
+                <option key={r.label} value={r.value}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         {activeFilters.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2 border-t border-border/70 pt-4">
             {activeFilters.map((filter) => (
@@ -776,6 +948,82 @@ export default function ProductFilters({
               </div>
 
               {renderColorSwatches()}
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Brand</label>
+                  <select
+                    value={brand}
+                    onChange={(event) => {
+                      setBrand(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    <option value="">All Brands</option>
+                    {(facets.brands || []).map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Fit</label>
+                  <select
+                    value={fit}
+                    onChange={(event) => {
+                      setFit(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    <option value="">All Fits</option>
+                    {(facets.fits || []).map((f) => (
+                      <option key={f} value={f}>
+                        {f}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Discount</label>
+                  <select
+                    value={minDiscount}
+                    onChange={(event) => {
+                      setMinDiscount(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    {DISCOUNT_PRESETS.map((d) => (
+                      <option key={d.label} value={d.value}>
+                        {d.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Rating</label>
+                  <select
+                    value={minRating}
+                    onChange={(event) => {
+                      setMinRating(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    {RATING_PRESETS.map((r) => (
+                      <option key={r.label} value={r.value}>
+                        {r.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div className="mt-7 flex gap-3 border-t border-border pt-4">

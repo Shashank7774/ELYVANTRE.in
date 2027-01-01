@@ -23,6 +23,10 @@ export type CollectionSearchParams = {
   subcategory?: SearchParamValue;
   productSize?: SearchParamValue;
   color?: SearchParamValue;
+  brand?: SearchParamValue;
+  fit?: SearchParamValue;
+  minDiscount?: SearchParamValue;
+  minRating?: SearchParamValue;
   maxPrice?: SearchParamValue;
   sort?: SearchParamValue;
   page?: SearchParamValue;
@@ -99,6 +103,10 @@ export default async function CollectionPageView({
   const search = readParam(searchParams.search);
   const productSize = readParam(searchParams.productSize);
   const color = readParam(searchParams.color);
+  const brand = readParam(searchParams.brand);
+  const fit = readParam(searchParams.fit);
+  const minDiscount = readParam(searchParams.minDiscount);
+  const minRating = readParam(searchParams.minRating);
   const maxPrice = readParam(searchParams.maxPrice);
   const sort = parseSort(readParam(searchParams.sort));
   const rawPage = Number(readParam(searchParams.page));
@@ -111,6 +119,10 @@ export default async function CollectionPageView({
       subcategory: subcategory || undefined,
       productSize: productSize || undefined,
       color: color || undefined,
+      brand: brand || undefined,
+      fit: fit || undefined,
+      minDiscount: minDiscount ? Number(minDiscount) : undefined,
+      minRating: minRating ? Number(minRating) : undefined,
       maxPrice: maxPrice ? Number(maxPrice) : undefined,
       sort: mapSortToApi(sort),
       page,
@@ -120,6 +132,8 @@ export default async function CollectionPageView({
       subcategories: [],
       sizes: [],
       colors: [],
+      brands: [],
+      fits: [],
     })),
   ]);
 
@@ -144,6 +158,10 @@ export default async function CollectionPageView({
               subcategory,
               productSize,
               color,
+              brand,
+              fit,
+              minDiscount,
+              minRating,
               maxPrice,
               sort,
               page,

@@ -82,6 +82,10 @@ public class ProductService {
             String color,
             BigDecimal minPrice,
             BigDecimal maxPrice,
+            String brand,
+            String fit,
+            BigDecimal minDiscount,
+            BigDecimal minRating,
             Pageable pageable
     ) {
 
@@ -95,6 +99,10 @@ public class ProductService {
                         ProductSpecification.hasVariant(size, color),
                         ProductSpecification.hasMinPrice(minPrice),
                         ProductSpecification.hasMaxPrice(maxPrice),
+                        ProductSpecification.hasBrand(brand),
+                        ProductSpecification.hasFit(fit),
+                        ProductSpecification.hasMinimumDiscount(minDiscount),
+                        ProductSpecification.hasMinRating(minRating),
                         ProductSpecification.isActive()
                 );
 
@@ -122,19 +130,27 @@ public class ProductService {
         List<SubcategoryCountProjection> rawSubcategories;
         List<String> rawSizes;
         List<String> colors;
+        List<String> brands;
+        List<String> fits;
 
         if (!hasGender) {
             rawSubcategories = productRepository.countAllActiveBySubcategory();
             rawSizes = productVariantRepository.findAllAvailableSizes();
             colors = productVariantRepository.findAllAvailableColors();
+            brands = productRepository.findDistinctActiveBrands();
+            fits = productRepository.findDistinctActiveFits();
         } else if (isBaby) {
             rawSubcategories = productRepository.countActiveBySubcategoryForBaby();
             rawSizes = productVariantRepository.findAvailableSizesForBaby();
             colors = productVariantRepository.findAvailableColorsForBaby();
+            brands = productRepository.findDistinctActiveBrandsForBaby();
+            fits = productRepository.findDistinctActiveFitsForBaby();
         } else {
             rawSubcategories = productRepository.countActiveBySubcategoryForGender(normalizedGender);
             rawSizes = productVariantRepository.findAvailableSizesByGender(normalizedGender);
             colors = productVariantRepository.findAvailableColorsByGender(normalizedGender);
+            brands = productRepository.findDistinctActiveBrandsByGender(normalizedGender);
+            fits = productRepository.findDistinctActiveFitsByGender(normalizedGender);
         }
 
         List<ProductFacetsResponse.SubcategoryFacet> subcategories = rawSubcategories
@@ -151,7 +167,7 @@ public class ProductService {
                         .thenComparing(String.CASE_INSENSITIVE_ORDER))
                 .toList();
 
-        return new ProductFacetsResponse(subcategories, sizes, colors);
+        return new ProductFacetsResponse(subcategories, sizes, colors, brands, fits);
     }
 
     private int sizeRank(String size) {

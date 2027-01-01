@@ -177,6 +177,11 @@ public class SecurityConfig {
 
                 auth.requestMatchers(
                         HttpMethod.GET,
+                        "/api/banners/**"
+                ).permitAll();
+
+                auth.requestMatchers(
+                        HttpMethod.GET,
                         "/uploads/products/**"
                 ).permitAll();
 

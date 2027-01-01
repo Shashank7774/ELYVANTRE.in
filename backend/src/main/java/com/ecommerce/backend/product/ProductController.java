@@ -64,6 +64,18 @@ public class ProductController {
             @RequestParam(required = false)
             BigDecimal maxPrice,
 
+            @RequestParam(required = false)
+            String brand,
+
+            @RequestParam(required = false)
+            String fit,
+
+            @RequestParam(required = false)
+            BigDecimal minDiscount,
+
+            @RequestParam(required = false)
+            BigDecimal minRating,
+
             Pageable pageable
     ) {
 
@@ -77,6 +89,10 @@ public class ProductController {
                 color,
                 minPrice,
                 maxPrice,
+                brand,
+                fit,
+                minDiscount,
+                minRating,
                 pageable
         );
     }

@@ -7,6 +7,7 @@ import {
   Boxes,
   ClipboardList,
   ExternalLink,
+  Image as ImageIcon,
   Inbox,
   LayoutDashboard,
   Loader2,
@@ -46,6 +47,7 @@ const NAV_GROUPS = [
         exact: true,
       },
       { name: "Inventory", href: "/admin/inventory", icon: Boxes, exact: false },
+      { name: "Banners", href: "/admin/banners", icon: ImageIcon, exact: false },
     ],
   },
   {

@@ -40,10 +40,29 @@ export type CollectionInitialFilters = {
   subcategory: string;
   productSize: string;
   color: string;
+  brand: string;
+  fit: string;
+  minDiscount: string;
+  minRating: string;
   maxPrice: string;
   sort: CollectionSortOption;
   page: number;
 };
+
+const DISCOUNT_PRESETS = [
+  { label: "Any Discount", value: "" },
+  { label: "10% & above", value: "10" },
+  { label: "20% & above", value: "20" },
+  { label: "30% & above", value: "30" },
+  { label: "40% & above", value: "40" },
+  { label: "50% & above", value: "50" },
+];
+
+const RATING_PRESETS = [
+  { label: "Any Rating", value: "" },
+  { label: "4★ & above", value: "4" },
+  { label: "3★ & above", value: "3" },
+];
 
 type CollectionCatalogProps = {
   collectionKey: CollectionKey;
@@ -89,6 +108,10 @@ export default function CollectionCatalog({
   const [subcategory, setSubcategory] = useState(initialFilters.subcategory);
   const [productSize, setProductSize] = useState(initialFilters.productSize);
   const [color, setColor] = useState(initialFilters.color);
+  const [brand, setBrand] = useState(initialFilters.brand);
+  const [fit, setFit] = useState(initialFilters.fit);
+  const [minDiscount, setMinDiscount] = useState(initialFilters.minDiscount);
+  const [minRating, setMinRating] = useState(initialFilters.minRating);
   const [maxPrice, setMaxPrice] = useState(initialFilters.maxPrice);
   const [sort, setSort] = useState<CollectionSortOption>(initialFilters.sort);
   const [page, setPage] = useState(initialFilters.page);
@@ -157,6 +180,10 @@ export default function CollectionCatalog({
     if (subcategory) params.set("subcategory", subcategory);
     if (productSize) params.set("productSize", productSize);
     if (color) params.set("color", color);
+    if (brand) params.set("brand", brand);
+    if (fit) params.set("fit", fit);
+    if (minDiscount) params.set("minDiscount", minDiscount);
+    if (minRating) params.set("minRating", minRating);
     if (maxPrice) params.set("maxPrice", maxPrice);
     if (sort !== "featured") params.set("sort", sort);
     if (page > 0) params.set("page", String(page));
@@ -176,6 +203,10 @@ export default function CollectionCatalog({
           subcategory: subcategory || undefined,
           productSize: productSize || undefined,
           color: color || undefined,
+          brand: brand || undefined,
+          fit: fit || undefined,
+          minDiscount: minDiscount ? Number(minDiscount) : undefined,
+          minRating: minRating ? Number(minRating) : undefined,
           maxPrice: maxPrice ? Number(maxPrice) : undefined,
           sort: mapSortToApi(sort),
           page,
@@ -210,6 +241,10 @@ export default function CollectionCatalog({
     subcategory,
     productSize,
     color,
+    brand,
+    fit,
+    minDiscount,
+    minRating,
     maxPrice,
     sort,
     page,
@@ -247,6 +282,10 @@ export default function CollectionCatalog({
     setSubcategory("");
     setProductSize("");
     setColor("");
+    setBrand("");
+    setFit("");
+    setMinDiscount("");
+    setMinRating("");
     setMaxPrice("");
     setSort("featured");
     setPage(0);
@@ -283,6 +322,46 @@ export default function CollectionCatalog({
           key: "color",
           label: `Color: ${color}`,
           onRemove: () => handleColorToggle(color),
+        }
+      : null,
+    brand
+      ? {
+          key: "brand",
+          label: `Brand: ${brand}`,
+          onRemove: () => {
+            setBrand("");
+            setPage(0);
+          },
+        }
+      : null,
+    fit
+      ? {
+          key: "fit",
+          label: `Fit: ${fit}`,
+          onRemove: () => {
+            setFit("");
+            setPage(0);
+          },
+        }
+      : null,
+    minDiscount
+      ? {
+          key: "minDiscount",
+          label: `${minDiscount}%+ Off`,
+          onRemove: () => {
+            setMinDiscount("");
+            setPage(0);
+          },
+        }
+      : null,
+    minRating
+      ? {
+          key: "minRating",
+          label: `${minRating}★ & up`,
+          onRemove: () => {
+            setMinRating("");
+            setPage(0);
+          },
         }
       : null,
     maxPrice
@@ -507,6 +586,95 @@ export default function CollectionCatalog({
           {renderColorSwatches()}
         </div>
 
+        {/* Advanced Filters: Brand, Fit, Discount, Rating */}
+        <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label htmlFor={`${collection.key}-brand`} className="mb-1.5 block text-xs font-semibold">
+              Brand
+            </label>
+            <select
+              id={`${collection.key}-brand`}
+              value={brand}
+              onChange={(event) => {
+                setBrand(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              <option value="">All Brands</option>
+              {(facets.brands || []).map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor={`${collection.key}-fit`} className="mb-1.5 block text-xs font-semibold">
+              Fit
+            </label>
+            <select
+              id={`${collection.key}-fit`}
+              value={fit}
+              onChange={(event) => {
+                setFit(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              <option value="">All Fits</option>
+              {(facets.fits || []).map((f) => (
+                <option key={f} value={f}>
+                  {f}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor={`${collection.key}-discount`} className="mb-1.5 block text-xs font-semibold">
+              Discount
+            </label>
+            <select
+              id={`${collection.key}-discount`}
+              value={minDiscount}
+              onChange={(event) => {
+                setMinDiscount(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              {DISCOUNT_PRESETS.map((d) => (
+                <option key={d.label} value={d.value}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor={`${collection.key}-rating`} className="mb-1.5 block text-xs font-semibold">
+              Customer Rating
+            </label>
+            <select
+              id={`${collection.key}-rating`}
+              value={minRating}
+              onChange={(event) => {
+                setMinRating(event.target.value);
+                setPage(0);
+              }}
+              className="h-10 w-full rounded-xl border border-border bg-white px-3 text-xs font-medium outline-none focus:border-[#9a8060]"
+            >
+              {RATING_PRESETS.map((r) => (
+                <option key={r.label} value={r.value}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         {/* Active filter pills */}
         {activeFilters.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2 border-t border-border/70 pt-4">
@@ -716,6 +884,82 @@ export default function CollectionCatalog({
 
               {/* Mobile Color Swatches */}
               {renderColorSwatches()}
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Brand</label>
+                  <select
+                    value={brand}
+                    onChange={(event) => {
+                      setBrand(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    <option value="">All Brands</option>
+                    {(facets.brands || []).map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Fit</label>
+                  <select
+                    value={fit}
+                    onChange={(event) => {
+                      setFit(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    <option value="">All Fits</option>
+                    {(facets.fits || []).map((f) => (
+                      <option key={f} value={f}>
+                        {f}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Discount</label>
+                  <select
+                    value={minDiscount}
+                    onChange={(event) => {
+                      setMinDiscount(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    {DISCOUNT_PRESETS.map((d) => (
+                      <option key={d.label} value={d.value}>
+                        {d.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold">Rating</label>
+                  <select
+                    value={minRating}
+                    onChange={(event) => {
+                      setMinRating(event.target.value);
+                      setPage(0);
+                    }}
+                    className="h-11 w-full rounded-xl border border-border bg-white px-2.5 text-xs outline-none"
+                  >
+                    {RATING_PRESETS.map((r) => (
+                      <option key={r.label} value={r.value}>
+                        {r.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div className="mt-7 flex gap-3 border-t border-border pt-4">

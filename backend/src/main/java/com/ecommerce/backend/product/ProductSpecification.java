@@ -226,9 +226,63 @@ public final class ProductSpecification {
                             criteriaBuilder.literal(BigDecimal.valueOf(100))
                     ).as(BigDecimal.class);
 
+            return criteriaBuilder.and(
+                    criteriaBuilder.greaterThan(
+                            root.<BigDecimal>get("originalPrice"),
+                            BigDecimal.ZERO
+                    ),
+                    criteriaBuilder.greaterThanOrEqualTo(
+                            discountPercentage,
+                            minimumDiscount
+                    )
+            );
+        };
+    }
+
+    // ==========================================
+    // Brand filter
+    // ==========================================
+
+    public static Specification<Product> hasBrand(String brand) {
+        return (root, query, criteriaBuilder) -> {
+            if (brand == null || brand.isBlank()) {
+                return null;
+            }
+            return criteriaBuilder.equal(
+                    criteriaBuilder.lower(root.get("brand")),
+                    brand.trim().toLowerCase()
+            );
+        };
+    }
+
+    // ==========================================
+    // Fit filter (e.g., Slim Fit, Regular Fit, Relaxed Fit)
+    // ==========================================
+
+    public static Specification<Product> hasFit(String fit) {
+        return (root, query, criteriaBuilder) -> {
+            if (fit == null || fit.isBlank()) {
+                return null;
+            }
+            return criteriaBuilder.equal(
+                    criteriaBuilder.lower(root.get("fit")),
+                    fit.trim().toLowerCase()
+            );
+        };
+    }
+
+    // ==========================================
+    // Minimum rating filter
+    // ==========================================
+
+    public static Specification<Product> hasMinRating(BigDecimal minRating) {
+        return (root, query, criteriaBuilder) -> {
+            if (minRating == null) {
+                return null;
+            }
             return criteriaBuilder.greaterThanOrEqualTo(
-                    discountPercentage,
-                    minimumDiscount
+                    root.<BigDecimal>get("rating"),
+                    minRating
             );
         };
     }

@@ -25,6 +25,10 @@ type ShopPageProps = {
     category?: SearchParamValue;
     productSize?: SearchParamValue;
     color?: SearchParamValue;
+    brand?: SearchParamValue;
+    fit?: SearchParamValue;
+    minDiscount?: SearchParamValue;
+    minRating?: SearchParamValue;
     maxPrice?: SearchParamValue;
     sort?: SearchParamValue;
     page?: SearchParamValue;
@@ -72,6 +76,10 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const category = readParam(params.category);
   const productSize = readParam(params.productSize);
   const color = readParam(params.color);
+  const brand = readParam(params.brand);
+  const fit = readParam(params.fit);
+  const minDiscount = readParam(params.minDiscount);
+  const minRating = readParam(params.minRating);
   const maxPrice = readParam(params.maxPrice);
   const sort = parseSort(readParam(params.sort));
   const rawPage = Number(readParam(params.page));
@@ -96,6 +104,10 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         category: category || undefined,
         productSize: productSize || undefined,
         color: color || undefined,
+        brand: brand || undefined,
+        fit: fit || undefined,
+        minDiscount: minDiscount ? Number(minDiscount) : undefined,
+        minRating: minRating ? Number(minRating) : undefined,
         maxPrice: maxPrice ? Number(maxPrice) : undefined,
         sort: mapSortToApi(sort),
         page,
@@ -105,6 +117,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         subcategories: [],
         sizes: [],
         colors: [],
+        brands: [],
+        fits: [],
       })),
     ]);
     productPage = pageRes;
@@ -181,6 +195,10 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           initialCategory={category}
           initialProductSize={productSize}
           initialColor={color}
+          initialBrand={brand}
+          initialFit={fit}
+          initialMinDiscount={minDiscount}
+          initialMinRating={minRating}
           initialMaxPrice={maxPrice}
           initialSort={sort}
           initialPage={page}

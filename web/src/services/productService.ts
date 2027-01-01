@@ -10,6 +10,10 @@ export type ProductQueryParams = {
   subcategory?: string;
   productSize?: string;
   color?: string;
+  brand?: string;
+  fit?: string;
+  minDiscount?: number;
+  minRating?: number;
   minPrice?: number;
   maxPrice?: number;
   page?: number;
@@ -26,6 +30,8 @@ export type ProductFacetsResponse = {
   subcategories: SubcategoryFacet[];
   sizes: string[];
   colors: string[];
+  brands?: string[];
+  fits?: string[];
 };
 
 export type ProductPageResponse = {
@@ -103,6 +109,34 @@ export async function getProductsPage(
     searchParams.set(
       "color",
       params.color.trim()
+    );
+  }
+
+  if (params.brand?.trim()) {
+    searchParams.set(
+      "brand",
+      params.brand.trim()
+    );
+  }
+
+  if (params.fit?.trim()) {
+    searchParams.set(
+      "fit",
+      params.fit.trim()
+    );
+  }
+
+  if (params.minDiscount !== undefined && params.minDiscount > 0) {
+    searchParams.set(
+      "minDiscount",
+      String(params.minDiscount)
+    );
+  }
+
+  if (params.minRating !== undefined && params.minRating > 0) {
+    searchParams.set(
+      "minRating",
+      String(params.minRating)
     );
   }
 

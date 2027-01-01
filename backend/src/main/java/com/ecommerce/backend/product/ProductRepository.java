@@ -194,5 +194,81 @@ public interface ProductRepository
             """)
     List<SubcategoryCountProjection> countAllActiveBySubcategory();
 
+    // ==========================================
+    // Brand & Fit facets for advanced filtering
+    // ==========================================
+
+    @Query("""
+            SELECT DISTINCT p.brand
+            FROM Product p
+            WHERE p.active = true
+              AND p.brand IS NOT NULL
+              AND TRIM(p.brand) <> ''
+            ORDER BY p.brand ASC
+            """)
+    List<String> findDistinctActiveBrands();
+
+    @Query("""
+            SELECT DISTINCT p.brand
+            FROM Product p
+            WHERE p.active = true
+              AND LOWER(p.gender) = LOWER(:gender)
+              AND p.brand IS NOT NULL
+              AND TRIM(p.brand) <> ''
+            ORDER BY p.brand ASC
+            """)
+    List<String> findDistinctActiveBrandsByGender(@Param("gender") String gender);
+
+    @Query("""
+            SELECT DISTINCT p.brand
+            FROM Product p
+            WHERE p.active = true
+              AND (
+                LOWER(p.gender) IN ('baby', 'kids')
+                OR LOWER(p.ageGroup) IN ('infants', 'newborn')
+                OR LOWER(p.subcategory) LIKE '%baby%'
+              )
+              AND p.brand IS NOT NULL
+              AND TRIM(p.brand) <> ''
+            ORDER BY p.brand ASC
+            """)
+    List<String> findDistinctActiveBrandsForBaby();
+
+    @Query("""
+            SELECT DISTINCT p.fit
+            FROM Product p
+            WHERE p.active = true
+              AND p.fit IS NOT NULL
+              AND TRIM(p.fit) <> ''
+            ORDER BY p.fit ASC
+            """)
+    List<String> findDistinctActiveFits();
+
+    @Query("""
+            SELECT DISTINCT p.fit
+            FROM Product p
+            WHERE p.active = true
+              AND LOWER(p.gender) = LOWER(:gender)
+              AND p.fit IS NOT NULL
+              AND TRIM(p.fit) <> ''
+            ORDER BY p.fit ASC
+            """)
+    List<String> findDistinctActiveFitsByGender(@Param("gender") String gender);
+
+    @Query("""
+            SELECT DISTINCT p.fit
+            FROM Product p
+            WHERE p.active = true
+              AND (
+                LOWER(p.gender) IN ('baby', 'kids')
+                OR LOWER(p.ageGroup) IN ('infants', 'newborn')
+                OR LOWER(p.subcategory) LIKE '%baby%'
+              )
+              AND p.fit IS NOT NULL
+              AND TRIM(p.fit) <> ''
+            ORDER BY p.fit ASC
+            """)
+    List<String> findDistinctActiveFitsForBaby();
+
     List<Product> findTop15ByActiveTrueAndStockLessThanEqualOrderByStockAsc(Integer threshold);
 }
