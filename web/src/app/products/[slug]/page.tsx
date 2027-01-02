@@ -162,7 +162,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-background px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-14">
+    <main className="min-h-screen overflow-x-clip bg-background px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -210,7 +210,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </nav>
 
         {/* Main 2-Column Product Layout */}
-        <div className="animate-fade-up grid gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-16">
           {/* PRODUCT GALLERY */}
           <ProductGallery
             productName={product.name}
@@ -219,7 +219,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           />
 
           {/* PRODUCT INFORMATION */}
-          <div className="flex flex-col justify-center">
+          <div className="flex min-w-0 flex-col justify-center">
             {product.badge && (
               <span className="mb-4 w-fit rounded-full border border-[#c6a77a]/40 bg-[#f7f3ec] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6f604e]">
                 {product.badge}
