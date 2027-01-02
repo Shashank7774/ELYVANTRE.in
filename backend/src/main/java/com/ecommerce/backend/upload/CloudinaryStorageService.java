@@ -69,9 +69,10 @@ public class CloudinaryStorageService {
         String signature = sha1Hex(stringToSign);
 
         String boundary = "----ElyvantreBoundary" + UUID.randomUUID().toString().replace("-", "");
-        String fileName = file.getOriginalFilename() == null || file.getOriginalFilename().isBlank()
+        String rawName = file.getOriginalFilename() == null || file.getOriginalFilename().isBlank()
                 ? UUID.randomUUID() + ".jpg"
                 : file.getOriginalFilename();
+        String fileName = rawName.replaceAll("[\\r\\n\"\\\\]", "_");
         String contentType = file.getContentType() == null || file.getContentType().isBlank()
                 ? "image/jpeg"
                 : file.getContentType();
@@ -98,7 +99,9 @@ public class CloudinaryStorageService {
 
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
                 log.error("Cloudinary upload failed ({}): {}", response.statusCode(), response.body());
-                throw new FileUploadException("Cloud image upload failed. Please try again.");
+                throw new FileUploadException(
+                        "Cloud image upload failed (HTTP " + response.statusCode()
+                                + "). Please verify CLOUDINARY_* env vars on Render.");
             }
 
             String json = response.body();
@@ -156,6 +159,11 @@ public class CloudinaryStorageService {
     }
 
     private String clean(String s) {
-        return s == null ? "" : s.trim();
+        if (s == null) return "";
+        String t = s.trim();
+        if ((t.startsWith("\"") && t.endsWith("\"")) || (t.startsWith("'") && t.endsWith("'"))) {
+            t = t.substring(1, t.length() - 1).trim();
+        }
+        return t;
     }
 }

@@ -26,6 +26,8 @@ import javax.imageio.stream.ImageOutputStream;
 
 import com.luciad.imageio.webp.WebPWriteParam;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -34,6 +36,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class ProductImageStorageService {
+
+        private static final Logger log = LoggerFactory.getLogger(ProductImageStorageService.class);
 
         private static final Set<String> ALLOWED_EXTENSIONS = Set.of("jpg", "jpeg", "png", "webp");
 
@@ -96,6 +100,9 @@ public class ProductImageStorageService {
                                                 : file.getOriginalFilename());
 
                 String extension = getExtension(originalFileName);
+                String safeExt = (extension != null && ALLOWED_EXTENSIONS.contains(extension))
+                                ? extension
+                                : "jpg";
 
                 String generatedFileName = UUID.randomUUID() + ".webp";
 
@@ -112,9 +119,7 @@ public class ProductImageStorageService {
 
                 try {
                         BufferedImage originalImage = readImage(file);
-
                         BufferedImage optimizedImage = resizeImage(originalImage);
-
                         writeWebP(optimizedImage, tempPath);
 
                         // Move only after successful conversion.
@@ -123,19 +128,22 @@ public class ProductImageStorageService {
                                         targetPath,
                                         StandardCopyOption.REPLACE_EXISTING);
 
-                } catch (IOException exception) {
-
+                } catch (IOException | RuntimeException | LinkageError exception) {
+                        // Graceful fallback: save original image bytes directly if WebP native codec fails
+                        // (e.g., on low-memory or minimal Linux containers).
                         deleteQuietly(tempPath);
+                        log.warn("WebP optimization failed ({}); falling back to direct .{} save.",
+                                        exception.getMessage(), safeExt);
 
-                        throw new FileUploadException(
-                                        "Unable to optimize and store product image.",
-                                        exception);
-
-                } catch (RuntimeException exception) {
-
-                        deleteQuietly(tempPath);
-
-                        throw exception;
+                        generatedFileName = UUID.randomUUID() + "." + safeExt;
+                        targetPath = uploadDirectory.resolve(generatedFileName).normalize();
+                        try (InputStream in = file.getInputStream()) {
+                                Files.copy(in, targetPath, StandardCopyOption.REPLACE_EXISTING);
+                        } catch (IOException copyEx) {
+                                throw new FileUploadException(
+                                                "Unable to store product image: " + copyEx.getMessage(),
+                                                copyEx);
+                        }
                 }
 
                 String imageUrl = "/uploads/products/" + generatedFileName;
